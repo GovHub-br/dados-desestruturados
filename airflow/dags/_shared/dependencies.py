@@ -58,6 +58,7 @@ def build_abecip_monitor_use_case() -> MonitoredSourceIngestionUseCase:
     http_client = HttpClient()
     return MonitoredSourceIngestionUseCase(
         source=AbecipInformativosClient(http_client=http_client),
+        respect_raw_checkpoints=True,
         http_client=http_client,
         config=config,
         config_loader=loader,

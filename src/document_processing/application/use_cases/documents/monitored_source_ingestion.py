@@ -59,6 +59,7 @@ class InspectedDocument:
     manifest_key: str
     existing_pdf_key: str | None
     extraction_exists: bool
+    already_ingested_raw: bool = False
 
     @property
     def status(self) -> str:
@@ -72,7 +73,11 @@ class InspectedDocument:
     @property
     def should_extract(self) -> bool:
         """Só documentos do monitor sem extração seguem; os externos já têm dono."""
-        return self.status != STATUS_DUPLICADO_EXTERNO and not self.extraction_exists
+        return (
+            not self.already_ingested_raw
+            and self.status != STATUS_DUPLICADO_EXTERNO
+            and not self.extraction_exists
+        )
 
 
 class MonitoredSourceIngestionUseCase(OriginDocumentStorageMixin):
@@ -87,6 +92,7 @@ class MonitoredSourceIngestionUseCase(OriginDocumentStorageMixin):
         config_loader: RuntimeConfigLoader | None = None,
         minio_client: MinioStorageClient | None = None,
         reuse_existing_origins: bool = False,
+        respect_raw_checkpoints: bool = False,
     ) -> None:
         self.source = source
         self.config_loader = config_loader or RUNTIME_CONFIG_LOADER
@@ -94,6 +100,7 @@ class MonitoredSourceIngestionUseCase(OriginDocumentStorageMixin):
         self.http_client = http_client
         self._minio_client = minio_client
         self.reuse_existing_origins = reuse_existing_origins
+        self.respect_raw_checkpoints = respect_raw_checkpoints
 
     @property
     def config(self) -> LocalPlatformConfig:
@@ -171,6 +178,25 @@ class MonitoredSourceIngestionUseCase(OriginDocumentStorageMixin):
             manifest_key=f"{origin_dir}/documento_detectado.json",
             existing_pdf_key=existing,
             extraction_exists=self._extraction_manifest_exists(candidate, document_id),
+            already_ingested_raw=self._raw_checkpoint_exists(candidate, digest),
+        )
+
+    def _raw_checkpoint_exists(self, candidate: dict[str, Any], digest: str) -> bool:
+        """Reconhece importacao legada sem fingir que existe extracao Docling."""
+        if not self.respect_raw_checkpoints:
+            return False
+        domain, entity = candidate["domain"], candidate["entity_slug"]
+        key = f"controle-ingestao/raw/{domain}/{entity}/sha256={digest}.json"
+        if not self.minio_client.object_exists(key):
+            return False
+        checkpoint = self.minio_client.get_json(object_key=key)
+        return (
+            checkpoint.get("status") == "concluido"
+            and checkpoint.get("domain") == domain
+            and checkpoint.get("entity_slug") == entity
+            and checkpoint.get("period_label") == candidate["period_label"]
+            and checkpoint.get("sha256") == digest
+            and bool(checkpoint.get("target_objects"))
         )
 
     def persist_new_documents(self, candidates: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -280,6 +306,7 @@ class MonitoredSourceIngestionUseCase(OriginDocumentStorageMixin):
             "source_final_url": inspected.final_url,
             "origin_manifest_key": manifest_key,
             "extraction_already_exists": inspected.extraction_exists,
+            "already_ingested_raw": inspected.already_ingested_raw,
             "should_extract": inspected.should_extract,
             "candidate": inspected.candidate,
         }
