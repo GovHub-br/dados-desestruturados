@@ -499,8 +499,8 @@ Nao interpreta PDF/Docling, nao chama LLM e nao calcula metricas derivadas.
 
 Escrita condicional evita sobrescrita concorrente e repeticao nao duplica linhas.
 Manifestos de carga ficam em ingestoes/raw na origem. Nao ha transacao entre
-arquivos nem nova persistencia operacional em Postgres. A DAG ainda nao e
-acionada automaticamente pelas anteriores. Consulte
+arquivos nem nova persistencia operacional em Postgres. O disparo apos publicacao no fallback e opt-in por dominio, via
+RAW_AUTO_INGEST_DOMAINS; vazio mantem o modo manual. Consulte
 [ingestao raw](../../docs/operations/ingestao-raw.md).
 
 ## MinIO

@@ -48,7 +48,7 @@ Coleta periódica ou histórica
   → fallback para criação inicial da assinatura
   → revalidação pela resolução
   → publicação do layout aprovado
-  → ingestão raw manual (simulação por padrão)
+  → ingestão raw (manual ou automática por domínio)
 ```
 
 A DAG histórica pode encaminhar uma extração já existente diretamente para a
