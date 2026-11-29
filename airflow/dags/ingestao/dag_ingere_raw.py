@@ -45,7 +45,7 @@ def ingerir_grupo_raw(group: dict) -> dict:
         "simular": Param(True, type="boolean", description="True apenas le e planeja. False escreve no destino e registra o manifesto na origem."),
     },
     doc_md="""
-    Ingestao manual de resolucoes aprovadas, sem PDF, Docling ou LLM.
+    Ingestao de resolucoes aprovadas, manual ou disparada apos publicacao, sem PDF, Docling ou LLM.
     Seleciona a ultima aprovacao por entidade e competencia. Fallback exige publicacao.
     O padrao simular=true nao escreve em nenhum armazenamento.
     Destino UI_* / RAW_TARGET_*; origem MINIO_*. Veja docs/operations/ingestao-raw.md.

@@ -390,3 +390,52 @@ class HistoricalIngestionTest(unittest.TestCase):
                 object_key=result["pdf_uri"].split("/", 3)[3], origin_prefix="documentos-origem",
             )
         self.assertEqual(doc["document_id"], result["document_id"])
+
+
+class RawCheckpointTest(unittest.TestCase):
+    setUp = MonitoredSourceIngestionTest.setUp
+    _use_case = MonitoredSourceIngestionTest._use_case
+    def _checkpoint(self, period="2026-08", **changes):
+        checkpoint = {
+            "status": "concluido", "domain": "abecip", "entity_slug": "abecip",
+            "period_label": period, "sha256": _digest(PDF_AGOSTO),
+            "target_objects": [{"key": "snh/raw/abecip/2026-08/tabela.json", "etag": "observado"}],
+        }
+        checkpoint.update(changes)
+        key = f"controle-ingestao/raw/abecip/abecip/sha256={_digest(PDF_AGOSTO)}.json"
+        self.minio.objects[key] = json.dumps(checkpoint).encode()
+
+    def test_completed_raw_skips_extraction_without_fabricating_docling(self):
+        self._checkpoint()
+        use = self._use_case([_candidate("2026-08")])
+        use.respect_raw_checkpoints = True
+        [result] = use.persist_new_documents(use.detect_candidates())
+        assert result["already_ingested_raw"]
+        assert not result["should_extract"]
+        assert not result["extraction_already_exists"]
+        assert not any(k.endswith("manifesto_execucao.json") for k in self.minio.objects)
+
+    def test_modified_pdf_at_same_url_still_requires_extraction(self):
+        self._checkpoint()
+        candidate = _candidate("2026-08")
+        self.files[candidate["url"]] = PDF_AGOSTO + b" revised"
+        use = self._use_case([candidate])
+        use.respect_raw_checkpoints = True
+        [result] = use.persist_new_documents(use.detect_candidates())
+        assert not result["already_ingested_raw"]
+        assert result["should_extract"]
+
+    def test_checkpoint_for_different_period_is_not_accepted(self):
+        self._checkpoint(period="2026-07")
+        use = self._use_case([_candidate("2026-08")])
+        use.respect_raw_checkpoints = True
+        [result] = use.persist_new_documents(use.detect_candidates())
+        assert not result["already_ingested_raw"]
+        assert result["should_extract"]
+
+    def test_explicit_historical_ingestion_can_ignore_checkpoint(self):
+        self._checkpoint()
+        use = self._use_case([_candidate("2026-08")])
+        [result] = use.persist_new_documents(use.detect_candidates())
+        assert not result["already_ingested_raw"]
+        assert result["should_extract"]

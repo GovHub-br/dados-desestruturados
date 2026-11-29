@@ -218,6 +218,13 @@ def publicar_nova_versao_layout(
 
 
 @task(multiple_outputs=False)
+def preparar_ingestao_raw(publication: dict[str, object]) -> list[dict]:
+    from document_processing.application.use_cases.raw.trigger_config import raw_trigger_confs
+
+    return raw_trigger_confs(publication, os.getenv("RAW_AUTO_INGEST_DOMAINS", ""))
+
+
+@task(multiple_outputs=False)
 def registrar_planejamento(
     runtime: dict[str, object],
     fallback_context: dict[str, object],
@@ -272,7 +279,7 @@ def observar_execucao_fallback(fallback_context: dict[str, object]) -> dict[str,
 )
 def dag_valida_e_fallback_llm() -> None:
     inicio = EmptyOperator(task_id="inicio")
-    fim = EmptyOperator(task_id="fim")
+    fim = EmptyOperator(task_id="fim", trigger_rule=TriggerRule.NONE_FAILED_MIN_ONE_SUCCESS)
 
     runtime = montar_runtime()
     fallback_context = validar_conf_fallback()
@@ -295,6 +302,12 @@ def dag_valida_e_fallback_llm() -> None:
     )
     revalidation_result = avaliar_revalidacao_candidato(revalidation_conf)
     published_layout = publicar_nova_versao_layout(revalidation_result, revalidation_conf)
+    raw_confs = preparar_ingestao_raw(published_layout)
+    disparar_raw = TriggerDagRunOperator.partial(
+        task_id="disparar_ingestao_raw",
+        trigger_dag_id="dag_ingere_raw",
+        wait_for_completion=False,
+    ).expand(conf=raw_confs)
     planejamento = registrar_planejamento(
         runtime,
         fallback_context,
@@ -327,6 +340,8 @@ def dag_valida_e_fallback_llm() -> None:
         >> observabilidade
         >> fim
     )
+
+    disparar_raw >> fim
 
 
 dag_valida_e_fallback_llm()

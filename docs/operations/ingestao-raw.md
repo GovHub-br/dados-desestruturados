@@ -31,8 +31,14 @@ Na descoberta geral, origens bloqueadas/incompletas são ignoradas com aviso no
 log. Se `schema_object_keys` for informado, qualquer origem inválida faz a tarefa
 falhar. Uma lista sem aprovações produz zero grupos e nenhuma escrita.
 
-A execução é manual. As DAGs de resolução e fallback ainda não disparam a raw
-automaticamente. Execute-a após a publicação dos resultados que deseja carregar.
+A execução manual continua disponível. O disparo automático após publicação do
+fallback é opcional: `RAW_AUTO_INGEST_DOMAINS=construtoras` habilita somente esse
+domínio; `abecip,construtoras` habilita ambos; vazio mantém o modo manual.
+O disparo envia a chave exata do schema homologado com `simular=false`; a raw
+confere novamente aprovação e origem. O fallback apenas encaminha a carga: sua
+conclusão deve ser conferida na execução filha da raw e no manifesto.
+Resoluções legadas que não passam pelo fallback continuam com ingestão manual.
+Na operação atual, todo PDF novo passa pela criação inicial no fallback.
 
 ## Destino conferido em produção
 

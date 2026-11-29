@@ -167,3 +167,23 @@ A reserva de identidade foi testada no MinIO local com quatro produtores
 concorrentes, que receberam o mesmo ID. O objeto temporário desse teste foi
 removido. A suíte completa executada no contêiner terminou com 501 testes
 aprovados.
+
+## Ativação do monitor com histórico já existente na raw
+
+Quando a raw já contém competências que não possuem extração no MinIO, a primeira
+coleta periódica pode tentar processá-las novamente. O monitor ABECIP reconhece
+registros em `controle-ingestao/raw/<dominio>/<entidade>/sha256=<hash>.json`.
+Esses registros atestam uma carga legada concluída e devem ser criados somente
+após conferir todos os arquivos esperados no destino, sua competência e seus
+ETags, e o SHA-256 do PDF correspondente.
+
+O registro contém `status=concluido`, `domain`, `entity_slug`, `period_label`,
+`sha256` e a lista `target_objects` com as chaves e ETags observados. Não substitui
+um manifesto de extração Docling: o monitor informa `already_ingested_raw=true`
+e não encaminha o PDF à extração. Um PDF revisado, com hash diferente, continua
+sendo processado normalmente. A DAG histórica ignora esses registros por padrão,
+permitindo reprocessamento explícito e recuperação do histórico.
+
+Na VM auditada em 29/11/2026, a raw está sob `data-lake-mcid/snh/raw/`; configure
+`RAW_TARGET_PREFIX=snh/raw` nessa instalação. A presença de dados na raw não deve
+ser simulada criando manifestos Docling fictícios.

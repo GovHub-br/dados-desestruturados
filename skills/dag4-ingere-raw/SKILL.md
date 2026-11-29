@@ -35,6 +35,8 @@ Leia `docs/operations/ingestao-raw.md` e os arquivos envolvidos:
 Use `tests/test_raw_ingestion.py` para verificar os controles da carga.
 O smoke em `scripts/validar_ingestao_raw_local.py` escreve exclusivamente no
 Docker local, exige as seis fontes já resolvidas e não executa extração/LLM.
+O disparo apos publicacao pode ser habilitado por dominio em RAW_AUTO_INGEST_DOMAINS;
+vazio conserva o modo manual. Nao habilite um dominio cuja politica de dados esteja pendente.
 Para mudanças de orquestração, carregue todas as DAGs pelo DagBag e teste a nova
 DAG com os overrides RAW_TARGET_* apontando explicitamente para o MinIO local.
 Testes locais não comprovam permissões de escrita no RustFS de produção.
