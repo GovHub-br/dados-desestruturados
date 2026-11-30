@@ -2,7 +2,7 @@
 
 - Status: vigente
 - Responsável: Davi de Aguiar Vieira
-- Última revisão: 2026-10-02
+- Última revisão: 2026-11-29
 - Mudança de origem: [`specs/changes/runner-docling-mac-studio/`](../../specs/changes/runner-docling-mac-studio/PLAN.md)
 
 O runner Docling (`python -m docling_runtime.server`, porta 8081) recebe PDFs
@@ -29,6 +29,7 @@ O contrato HTTP está em [docling-remote-mac-studio.md](docling-remote-mac-studi
 | `~/docling-runner/atualizacoes.log` | Histórico das atualizações aplicadas ou revertidas |
 | `~/ocr-data/pipeline-tmp/jobs/` | PDFs recebidos e extrações, por `execution_id` |
 | `~/ocr-data/huggingface-cache/` | Modelos baixados (~8 GB) |
+| `~/ocr-data/huggingface-cache/rapidocr/` | Modelos OCR do perfil explícito (cache compartilhado pelo preflight e pelas extrações) |
 | `~/ocr-data/logs/docling-runner.{out,err}.log` | Saída do runner |
 | `~/ocr-data/logs/docling-runner-atualizacao.log` | Saída de cada verificação de atualização |
 
@@ -67,7 +68,7 @@ sem ninguém entrar na máquina. A cada execução, o script:
 2. espera terminar a extração em andamento;
 3. troca o código;
 4. reinstala as dependências se o `requirements.txt` mudou;
-5. valida o pipeline no ambiente do serviço;
+5. valida imports e carrega os modelos OCR no ambiente do serviço, incluindo `runner.env`;
 6. reinicia o runner e confere o `/healthz`.
 
 Se algo falhar, volta sozinho ao commit anterior. O commit com falha fica
@@ -75,6 +76,19 @@ registrado em `~/docling-runner/.commit-com-falha` e **não é tentado de novo**
 até chegar um commit mais novo. Assim, um `main` quebrado não fica
 reiniciando o runner a cada 15 min. Para forçar nova tentativa do mesmo
 commit, apague esse arquivo.
+
+O preflight executa `python -m docling_pipeline.prepare_ocr`: baixa e carrega
+somente os modelos OCR, antes de reiniciar o servidor. Não executa PDF, layout,
+TableFormer, gráficos ou chamadas LLM. Usa `HF_HOME` e o perfil lidos do mesmo
+`runner.env` do serviço. O launcher também verifica o OCR antes de abrir o
+servidor; `/healthz` só fica disponível depois dessa verificação.
+
+O atualizador marca em `.onnxruntime-adicionado-pelo-runner` quando foi ele que
+introduziu ONNX Runtime no venv. Ao voltar para código que não o exige, remove
+somente essa instalação adicionada por ele. Isso é necessário porque
+`pip install -r` não remove dependências extras e a seleção automática de OCR
+da `main` antiga passaria a preferir ONNX em vez de PyTorch. Uma instalação
+ONNX preexistente é preservada.
 
 Uma extração que chegue no instante do reinício é interrompida, e o Airflow a
 repete (`retries=1`).
@@ -104,6 +118,73 @@ A atualização automática **acompanha o branch em uso** no clone:
 Enquanto o clone estiver no branch de teste, cada push nesse branch chega ao
 runner em até 15 min. **Não esqueça de voltar para o `main`**: o branch em uso
 aparece em cada linha de `atualizacoes.log`.
+
+#### Primeira troca para `feat/docling-ocr-v5-latino`
+
+Nesta primeira troca, use o atualizador da branch de destino. O atualizador
+antigo em execução mantém as funções antigas em memória mesmo depois do
+checkout; ele ainda não faz o preflight nem registra a instalação de ONNX
+para desfazê-la. Os comandos abaixo carregam o script novo antes da troca,
+mantêm o clone limpo e não exigem instalação manual de bibliotecas:
+
+```bash
+git -C ~/docling-runner/repo fetch origin feat/docling-ocr-v5-latino
+git -C ~/docling-runner/repo show origin/feat/docling-ocr-v5-latino:infra/docling-runner/macos/atualizar-runner.sh \
+  | /bin/bash -s -- feat/docling-ocr-v5-latino
+```
+
+O script aguarda extrações existentes, instala `requirements.txt`, reaplica os
+patches MPS já existentes, lê `runner.env`, baixa/carrega o OCR e então reinicia
+o serviço. Se o preflight falhar, reverte antes de reiniciar. Não é necessário
+editar `runner.env` nem reinstalar os plists para testar o padrão desta branch.
+Enquanto estiver nela, os próximos pushes serão aplicados automaticamente.
+
+Para conferir ou voltar:
+
+```bash
+tail -n 30 ~/docling-runner/atualizacoes.log
+curl -fsS http://localhost:8081/healthz
+~/docling-runner/repo/infra/docling-runner/macos/atualizar-runner.sh main
+```
+
+#### Perfil OCR e compatibilidade
+
+O padrão desta branch é `rapidocr-v5-latin`: detector e orientação PP-OCRv4
+mobile, reconhecedor PP-OCRv5 latino mobile, ONNX Runtime na CPU com dois
+threads. Layout, TableFormer e gráficos mantêm suas configurações de
+aceleração; os patches MPS existentes continuam em uso. Docling 2.95.0 e
+RapidOCR 3.8.1 continuam fixados; o PP-OCRv6 não é instalado em produção.
+
+Perfis disponíveis em `DOCLING_OCR_PROFILE` ou `--ocr-profile`:
+
+| Perfil | Comportamento |
+| --- | --- |
+| `rapidocr-v5-latin` | Padrão da branch; OCR latino avaliado localmente |
+| `rapidocr-v4-torch` | Retorno explícito à família PP-OCRv4/PyTorch dentro da branch |
+| `auto` | Delega a escolha ao Docling; depende das bibliotecas instaladas e não é pré-carregado |
+
+O perfil latino atende idiomas com alfabeto latino. Documentos em outros
+alfabetos precisam de um perfil apropriado. O retorno a PP-OCRv4/PyTorch não
+deve usar `auto`, pois ONNX estará instalado nessa branch.
+
+`DOCLING_OCR_MODEL_DIR` é opcional. Sem ele, o cache fica em
+`$HF_HOME/rapidocr`; se `HF_HOME` não estiver definido, usa
+`~/.cache/huggingface/rapidocr`. A configuração explícita também impede o uso
+acidental dos checkpoints/dicionário v4 de `DOCLING_ARTIFACTS_PATH` no
+reconhecedor latino. Os demais modelos continuam usando seus caches usuais.
+
+Para pré-carregar ou verificar somente o OCR manualmente, usando exatamente o
+ambiente do serviço, sem subir outro servidor:
+
+```bash
+RUNNER_HOME="$HOME/docling-runner" /bin/bash ~/docling-runner/repo/infra/docling-runner/macos/run-runner.sh --validate
+```
+
+A verificação confirma que os modelos carregam, não a qualidade da conversão
+completa. O teste integrado dos PDFs de julho/agosto/setembro no Mac Studio
+ainda precisa conferir tabelas, números, rótulos e traços de ausência.
+Relatórios do OCR isolado: [primeira rodada](../../eval/ocr/README.md) e
+[rodada com limite de 10 GiB](../../eval/ocr/README-10GB.md).
 
 ### Alterar configuração
 

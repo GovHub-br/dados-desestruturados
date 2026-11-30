@@ -1,0 +1,3085 @@
+[
+  {
+    "slug": "abecip-2026-08",
+    "status": "success",
+    "seconds": 203.2,
+    "execution_id": "teste-ocr-v5-abecip-2026-08-20261130T014005Z",
+    "inventory_summary": {
+      "sections": 38,
+      "blocks": 41,
+      "tables": 8,
+      "charts": 11,
+      "metrics": 21,
+      "cases": 38,
+      "text_candidates": 14,
+      "text_structures": 0,
+      "semantic_markdown_available": false
+    },
+    "reported_pages": 8,
+    "missing_artifact_paths": [],
+    "latin_model_in_log": true,
+    "traceback_in_log": false,
+    "text_structure_errors": [],
+    "tables": 8,
+    "table_rows": 101,
+    "charts": 11,
+    "artifacts": 93,
+    "invalid_json": [],
+    "pdf_pages": 8,
+    "coverage": [
+      {
+        "pagina": 1,
+        "total": 7,
+        "contagem": {
+          "tabela": 0,
+          "texto": 7,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 2,
+        "total": 5,
+        "contagem": {
+          "tabela": 0,
+          "texto": 5,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 3,
+        "total": 4,
+        "contagem": {
+          "tabela": 0,
+          "texto": 4,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 4,
+        "total": 9,
+        "contagem": {
+          "tabela": 0,
+          "texto": 9,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 5,
+        "total": 7,
+        "contagem": {
+          "tabela": 0,
+          "texto": 7,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 6,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 7,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 8,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      }
+    ],
+    "table_comparison": {
+      "before": 8,
+      "after": 8,
+      "groups": {
+        "idêntica": 1,
+        "sumiu": 1,
+        "nova": 1,
+        "conteúdo mudou": 6
+      }
+    },
+    "numeric_digits_comparison": {
+      "removed": {
+        "-2495%": 1
+      },
+      "added": {}
+    },
+    "baseline_coverage": [
+      {
+        "pagina": 1,
+        "total": 7,
+        "contagem": {
+          "tabela": 0,
+          "texto": 7,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 2,
+        "total": 5,
+        "contagem": {
+          "tabela": 0,
+          "texto": 5,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 3,
+        "total": 4,
+        "contagem": {
+          "tabela": 0,
+          "texto": 4,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 4,
+        "total": 9,
+        "contagem": {
+          "tabela": 0,
+          "texto": 9,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 5,
+        "total": 7,
+        "contagem": {
+          "tabela": 0,
+          "texto": 7,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 6,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 7,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 8,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      }
+    ],
+    "chart_comparison": {
+      "before": 11,
+      "after": 11,
+      "identical_content": 11,
+      "changed_or_missing_before": [],
+      "changed_or_new_after": []
+    },
+    "pdf_value_audit": {
+      "identified_tables": [
+        "poupanca",
+        "mensal",
+        "anual",
+        "construcao",
+        "aquisicao",
+        "total"
+      ],
+      "checks": 208,
+      "correct": 208,
+      "failures": [],
+      "month_labels": [
+        {
+          "table": "poupanca",
+          "expected": "Jan",
+          "observed": "Jan",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Fev",
+          "observed": "Fev",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Mar",
+          "observed": "Mar",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Abr",
+          "observed": "Abr",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Mai",
+          "observed": "Mai",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Jun",
+          "observed": "Jun",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Jul",
+          "observed": "Jul",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Ago",
+          "observed": "Ago",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Set",
+          "observed": "Set",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Out",
+          "observed": "Out",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Nov",
+          "observed": "Nov",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Dez",
+          "observed": "Dez",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Jan",
+          "observed": "Jan",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Fev",
+          "observed": "Fev",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Mar",
+          "observed": "Mar",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Abr",
+          "observed": "Abr",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Mai",
+          "observed": "Mai",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Jun",
+          "observed": "Jun",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Jul",
+          "observed": "Jul",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Ago",
+          "observed": "Ago",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Set",
+          "observed": "Set",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Out",
+          "observed": "ino",
+          "equal": false
+        },
+        {
+          "table": "mensal",
+          "expected": "Nov",
+          "observed": "Nov",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Dez",
+          "observed": "Dez",
+          "equal": true
+        }
+      ],
+      "headers": {
+        "construcao": [
+          "Agentes",
+          "Posição: AGO/2026.R$ Milhões",
+          "Posição: AGO/2026.Unidades",
+          "Posição: ano 2026.R$ Milhões",
+          "Posição: ano 2026.Unidades"
+        ],
+        "aquisicao": [
+          "Agentes",
+          "Posição: AGO/2026.R$ Milhões",
+          "Posição: AGO/2026.Unidades",
+          "Posição: ano 2026.R$ Milhões",
+          "Posição: ano 2026.Unidades"
+        ],
+        "total": [
+          "Agentes",
+          "Posição: AGO/2026.R$ Milhões",
+          "Posição: AGO/2026.Unidades",
+          "Posição: ano 2026.R$ Milhões",
+          "Posição: ano 2026.Unidades"
+        ]
+      },
+      "dash_cells": [
+        {
+          "section": "instituicoes",
+          "row": "('construcao', 'BANCO DO BRASIL')",
+          "field": "volume_mensal_milhoes",
+          "expected": "-",
+          "observed": "",
+          "equal": true,
+          "dash_in_pdf": true
+        },
+        {
+          "section": "instituicoes",
+          "row": "('construcao', 'BANCO DO BRASIL')",
+          "field": "unidades_mensais",
+          "expected": "-",
+          "observed": "",
+          "equal": true,
+          "dash_in_pdf": true
+        },
+        {
+          "section": "instituicoes",
+          "row": "('construcao', 'SAFRA')",
+          "field": "volume_mensal_milhoes",
+          "expected": "-",
+          "observed": "",
+          "equal": true,
+          "dash_in_pdf": true
+        },
+        {
+          "section": "instituicoes",
+          "row": "('construcao', 'SAFRA')",
+          "field": "unidades_mensais",
+          "expected": "-",
+          "observed": "",
+          "equal": true,
+          "dash_in_pdf": true
+        },
+        {
+          "section": "instituicoes",
+          "row": "('total', 'SAFRA')",
+          "field": "volume_mensal_milhoes",
+          "expected": "-",
+          "observed": "",
+          "equal": true,
+          "dash_in_pdf": true
+        },
+        {
+          "section": "instituicoes",
+          "row": "('total', 'SAFRA')",
+          "field": "unidades_mensais",
+          "expected": "-",
+          "observed": "",
+          "equal": true,
+          "dash_in_pdf": true
+        }
+      ]
+    },
+    "period_header_checks": {
+      "construcao": true,
+      "aquisicao": true,
+      "total": true
+    }
+  },
+  {
+    "slug": "abecip-2026-07",
+    "status": "success",
+    "seconds": 241.52,
+    "execution_id": "teste-ocr-v5-abecip-2026-07-20261130T014328Z",
+    "inventory_summary": {
+      "sections": 37,
+      "blocks": 36,
+      "tables": 8,
+      "charts": 11,
+      "metrics": 21,
+      "cases": 37,
+      "text_candidates": 13,
+      "text_structures": 0,
+      "semantic_markdown_available": false
+    },
+    "reported_pages": 8,
+    "missing_artifact_paths": [],
+    "latin_model_in_log": true,
+    "traceback_in_log": false,
+    "text_structure_errors": [],
+    "tables": 8,
+    "table_rows": 101,
+    "charts": 11,
+    "artifacts": 93,
+    "invalid_json": [],
+    "pdf_pages": 8,
+    "coverage": [
+      {
+        "pagina": 1,
+        "total": 8,
+        "contagem": {
+          "tabela": 0,
+          "texto": 7,
+          "grafico": 0,
+          "outra pagina": 1,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 2,
+        "total": 5,
+        "contagem": {
+          "tabela": 0,
+          "texto": 5,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 3,
+        "total": 4,
+        "contagem": {
+          "tabela": 0,
+          "texto": 4,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 4,
+        "total": 7,
+        "contagem": {
+          "tabela": 0,
+          "texto": 7,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 5,
+        "total": 7,
+        "contagem": {
+          "tabela": 0,
+          "texto": 7,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 6,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 7,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 8,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      }
+    ],
+    "pdf_value_audit": {
+      "identified_tables": [
+        "poupanca",
+        "mensal",
+        "anual",
+        "construcao",
+        "aquisicao",
+        "total"
+      ],
+      "checks": 60,
+      "correct": 60,
+      "failures": [],
+      "month_labels": [
+        {
+          "table": "poupanca",
+          "expected": "Jan",
+          "observed": "Jan",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Fev",
+          "observed": "Fev",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Mar",
+          "observed": "Mar",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Abr",
+          "observed": "Abr",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Mai",
+          "observed": "Mai",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Jun",
+          "observed": "Jun",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Jul",
+          "observed": "Jul",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Ago",
+          "observed": "Ago",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Set",
+          "observed": "Set",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Out",
+          "observed": "ino",
+          "equal": false
+        },
+        {
+          "table": "poupanca",
+          "expected": "Nov",
+          "observed": "Nov",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Dez",
+          "observed": "Dez",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Jan",
+          "observed": "Jan",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Fev",
+          "observed": "Fev",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Mar",
+          "observed": "Mar",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Abr",
+          "observed": "Abr",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Mai",
+          "observed": "Mai",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Jun",
+          "observed": "Jun",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Jul",
+          "observed": "Jul",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Ago",
+          "observed": "Ago",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Set",
+          "observed": "Set",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Out",
+          "observed": "ino",
+          "equal": false
+        },
+        {
+          "table": "mensal",
+          "expected": "Nov",
+          "observed": "Nov",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Dez",
+          "observed": "Dez",
+          "equal": true
+        }
+      ],
+      "headers": {
+        "construcao": [
+          "Agentes",
+          "Posição: JUL/2026.R$ Milhões",
+          "Posição: JUL/2026.Unidades",
+          "Posição: ano 2026.R$ Milhões",
+          "Posição: ano 2026.Unidades"
+        ],
+        "aquisicao": [
+          "Agentes",
+          "Posição: JUL/2026.R$ Milhões",
+          "Posição: JUL/2026.Unidades",
+          "Posição: ano 2026.R$ Milhões",
+          "Posição: ano 2026.Unidades"
+        ],
+        "total": [
+          "Agentes",
+          "Posição: JUL/2026.R$ Milhões",
+          "Posição: JUL/2026.Unidades",
+          "Posição: ano 2026.R$ Milhões",
+          "Posição: ano 2026.Unidades"
+        ]
+      },
+      "dash_cells": []
+    },
+    "period_header_checks": {
+      "construcao": true,
+      "aquisicao": true,
+      "total": true
+    }
+  },
+  {
+    "slug": "abecip-2026-09",
+    "status": "success",
+    "seconds": 221.64,
+    "execution_id": "teste-ocr-v5-abecip-2026-09-20261130T014730Z",
+    "inventory_summary": {
+      "sections": 35,
+      "blocks": 41,
+      "tables": 7,
+      "charts": 13,
+      "metrics": 19,
+      "cases": 35,
+      "text_candidates": 17,
+      "text_structures": 0,
+      "semantic_markdown_available": false
+    },
+    "reported_pages": 8,
+    "missing_artifact_paths": [],
+    "latin_model_in_log": true,
+    "traceback_in_log": false,
+    "text_structure_errors": [],
+    "tables": 7,
+    "table_rows": 91,
+    "charts": 13,
+    "artifacts": 97,
+    "invalid_json": [],
+    "pdf_pages": 8,
+    "coverage": [
+      {
+        "pagina": 1,
+        "total": 35,
+        "contagem": {
+          "tabela": 0,
+          "texto": 8,
+          "grafico": 7,
+          "outra pagina": 11,
+          "ausente": 9
+        },
+        "amostra_ausente": [
+          "11,3",
+          "11,6",
+          "11,8",
+          "11,9",
+          "12,6",
+          "13,2"
+        ],
+        "sinalizada": true
+      },
+      {
+        "pagina": 2,
+        "total": 33,
+        "contagem": {
+          "tabela": 0,
+          "texto": 4,
+          "grafico": 10,
+          "outra pagina": 4,
+          "ausente": 15
+        },
+        "amostra_ausente": [
+          "29,9",
+          "35,9",
+          "36,4",
+          "37,8",
+          "39,2",
+          "39,4"
+        ],
+        "sinalizada": true
+      },
+      {
+        "pagina": 3,
+        "total": 10,
+        "contagem": {
+          "tabela": 0,
+          "texto": 3,
+          "grafico": 7,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 4,
+        "total": 47,
+        "contagem": {
+          "tabela": 0,
+          "texto": 9,
+          "grafico": 35,
+          "outra pagina": 2,
+          "ausente": 1
+        },
+        "amostra_ausente": [
+          "0,88"
+        ],
+        "sinalizada": true
+      },
+      {
+        "pagina": 5,
+        "total": 72,
+        "contagem": {
+          "tabela": 0,
+          "texto": 7,
+          "grafico": 50,
+          "outra pagina": 5,
+          "ausente": 10
+        },
+        "amostra_ausente": [
+          "0,3",
+          "0,7",
+          "2,3",
+          "21,72",
+          "3,0",
+          "53,22"
+        ],
+        "sinalizada": true
+      },
+      {
+        "pagina": 6,
+        "total": 53,
+        "contagem": {
+          "tabela": 53,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 7,
+        "total": 346,
+        "contagem": {
+          "tabela": 335,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 3,
+          "ausente": 8
+        },
+        "amostra_ausente": [
+          "0,0",
+          "100,0",
+          "120,0",
+          "140,0",
+          "160,0",
+          "180,0"
+        ],
+        "sinalizada": true
+      },
+      {
+        "pagina": 8,
+        "total": 101,
+        "contagem": {
+          "tabela": 101,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      }
+    ],
+    "table_comparison": {
+      "before": 7,
+      "after": 7,
+      "groups": {
+        "idêntica": 7
+      }
+    },
+    "numeric_digits_comparison": {
+      "removed": {},
+      "added": {}
+    },
+    "baseline_coverage": [
+      {
+        "pagina": 1,
+        "total": 35,
+        "contagem": {
+          "tabela": 0,
+          "texto": 8,
+          "grafico": 7,
+          "outra pagina": 11,
+          "ausente": 9
+        },
+        "amostra_ausente": [
+          "11,3",
+          "11,6",
+          "11,8",
+          "11,9",
+          "12,6",
+          "13,2"
+        ],
+        "sinalizada": true
+      },
+      {
+        "pagina": 2,
+        "total": 33,
+        "contagem": {
+          "tabela": 0,
+          "texto": 4,
+          "grafico": 10,
+          "outra pagina": 4,
+          "ausente": 15
+        },
+        "amostra_ausente": [
+          "29,9",
+          "35,9",
+          "36,4",
+          "37,8",
+          "39,2",
+          "39,4"
+        ],
+        "sinalizada": true
+      },
+      {
+        "pagina": 3,
+        "total": 10,
+        "contagem": {
+          "tabela": 0,
+          "texto": 3,
+          "grafico": 7,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 4,
+        "total": 47,
+        "contagem": {
+          "tabela": 0,
+          "texto": 9,
+          "grafico": 35,
+          "outra pagina": 2,
+          "ausente": 1
+        },
+        "amostra_ausente": [
+          "0,88"
+        ],
+        "sinalizada": true
+      },
+      {
+        "pagina": 5,
+        "total": 72,
+        "contagem": {
+          "tabela": 0,
+          "texto": 7,
+          "grafico": 50,
+          "outra pagina": 5,
+          "ausente": 10
+        },
+        "amostra_ausente": [
+          "0,3",
+          "0,7",
+          "2,3",
+          "21,72",
+          "3,0",
+          "53,22"
+        ],
+        "sinalizada": true
+      },
+      {
+        "pagina": 6,
+        "total": 53,
+        "contagem": {
+          "tabela": 53,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 7,
+        "total": 346,
+        "contagem": {
+          "tabela": 335,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 3,
+          "ausente": 8
+        },
+        "amostra_ausente": [
+          "0,0",
+          "100,0",
+          "120,0",
+          "140,0",
+          "160,0",
+          "180,0"
+        ],
+        "sinalizada": true
+      },
+      {
+        "pagina": 8,
+        "total": 101,
+        "contagem": {
+          "tabela": 101,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      }
+    ],
+    "chart_comparison": {
+      "before": 13,
+      "after": 13,
+      "identical_content": 13,
+      "changed_or_missing_before": [],
+      "changed_or_new_after": []
+    },
+    "pdf_value_audit": {
+      "identified_tables": [
+        "poupanca",
+        "mensal",
+        "anual",
+        "construcao",
+        "aquisicao",
+        "total"
+      ],
+      "checks": 202,
+      "correct": 202,
+      "failures": [],
+      "month_labels": [
+        {
+          "table": "poupanca",
+          "expected": "Jan",
+          "observed": "Jan",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Fev",
+          "observed": "Fev",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Mar",
+          "observed": "Mar",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Abr",
+          "observed": "Abr",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Mai",
+          "observed": "Mai",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Jun",
+          "observed": "Jun",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Jul",
+          "observed": "Jul",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Ago",
+          "observed": "Ago",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Set",
+          "observed": "Set",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Out",
+          "observed": "Out",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Nov",
+          "observed": "Nov",
+          "equal": true
+        },
+        {
+          "table": "poupanca",
+          "expected": "Dez",
+          "observed": "Dez",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Jan",
+          "observed": "Jan",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Fev",
+          "observed": "Fev",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Mar",
+          "observed": "Mar",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Abr",
+          "observed": "Abr",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Mai",
+          "observed": "Mai",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Jun",
+          "observed": "Jun",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Jul",
+          "observed": "Jul",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Ago",
+          "observed": "Ago",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Set",
+          "observed": "Set",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Out",
+          "observed": "Out",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Nov",
+          "observed": "Nov",
+          "equal": true
+        },
+        {
+          "table": "mensal",
+          "expected": "Dez",
+          "observed": "Dez",
+          "equal": true
+        }
+      ],
+      "headers": {
+        "construcao": [
+          "Agentes",
+          "Posição: SET/2026.R$ Milhões",
+          "Posição: SET/2026.Unidades",
+          "Posição: ano 2026.R$ Milhões",
+          "Posição: ano 2026.Unidades"
+        ],
+        "aquisicao": [
+          "Agentes",
+          "Posição: SET/2026.R$ Milhões",
+          "Posição: SET/2026.Unidades",
+          "Posição: ano 2026.R$ Milhões",
+          "Posição: ano 2026.Unidades"
+        ],
+        "total": [
+          "Agentes",
+          "Posição: SET/2026.R$ Milhões",
+          "Posição: SET/2026.Unidades",
+          "Posição: ano 2026.R$ Milhões",
+          "Posição: ano 2026.Unidades"
+        ]
+      },
+      "dash_cells": [
+        {
+          "section": "instituicoes",
+          "row": "('construcao', 'BANCO DO BRASIL')",
+          "field": "volume_mensal_milhoes",
+          "expected": "-",
+          "observed": "-",
+          "equal": true,
+          "dash_in_pdf": true
+        },
+        {
+          "section": "instituicoes",
+          "row": "('construcao', 'BANCO DO BRASIL')",
+          "field": "unidades_mensais",
+          "expected": "-",
+          "observed": "-",
+          "equal": true,
+          "dash_in_pdf": true
+        },
+        {
+          "section": "instituicoes",
+          "row": "('construcao', 'SAFRA')",
+          "field": "volume_mensal_milhoes",
+          "expected": "-",
+          "observed": "-",
+          "equal": true,
+          "dash_in_pdf": true
+        },
+        {
+          "section": "instituicoes",
+          "row": "('construcao', 'SAFRA')",
+          "field": "unidades_mensais",
+          "expected": "-",
+          "observed": "-",
+          "equal": true,
+          "dash_in_pdf": true
+        },
+        {
+          "section": "instituicoes",
+          "row": "('construcao', 'BANPARA')",
+          "field": "volume_mensal_milhoes",
+          "expected": "-",
+          "observed": "-",
+          "equal": true,
+          "dash_in_pdf": true
+        },
+        {
+          "section": "instituicoes",
+          "row": "('construcao', 'BANPARA')",
+          "field": "unidades_mensais",
+          "expected": "-",
+          "observed": "-",
+          "equal": true,
+          "dash_in_pdf": true
+        },
+        {
+          "section": "instituicoes",
+          "row": "('total', 'SAFRA')",
+          "field": "volume_mensal_milhoes",
+          "expected": "-",
+          "observed": "-",
+          "equal": true,
+          "dash_in_pdf": true
+        },
+        {
+          "section": "instituicoes",
+          "row": "('total', 'SAFRA')",
+          "field": "unidades_mensais",
+          "expected": "-",
+          "observed": "-",
+          "equal": true,
+          "dash_in_pdf": true
+        }
+      ]
+    },
+    "period_header_checks": {
+      "construcao": true,
+      "aquisicao": true,
+      "total": true
+    }
+  },
+  {
+    "slug": "cury-3T26",
+    "status": "success",
+    "seconds": 92.36,
+    "execution_id": "teste-ocr-v5-cury-3T26-20261130T015111Z",
+    "inventory_summary": {
+      "sections": 36,
+      "blocks": 41,
+      "tables": 7,
+      "charts": 9,
+      "metrics": 27,
+      "cases": 36,
+      "text_candidates": 17,
+      "text_structures": 0,
+      "semantic_markdown_available": false
+    },
+    "reported_pages": 15,
+    "missing_artifact_paths": [],
+    "latin_model_in_log": true,
+    "traceback_in_log": false,
+    "text_structure_errors": [],
+    "tables": 7,
+    "table_rows": 38,
+    "charts": 9,
+    "artifacts": 81,
+    "invalid_json": [],
+    "pdf_pages": 15,
+    "coverage": [
+      {
+        "pagina": 1,
+        "total": 1,
+        "contagem": {
+          "tabela": 0,
+          "texto": 1,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 2,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 3,
+        "total": 12,
+        "contagem": {
+          "tabela": 0,
+          "texto": 11,
+          "grafico": 0,
+          "outra pagina": 1,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 4,
+        "total": 45,
+        "contagem": {
+          "tabela": 45,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 5,
+        "total": 10,
+        "contagem": {
+          "tabela": 10,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 6,
+        "total": 6,
+        "contagem": {
+          "tabela": 6,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 7,
+        "total": 89,
+        "contagem": {
+          "tabela": 89,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 8,
+        "total": 16,
+        "contagem": {
+          "tabela": 16,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 9,
+        "total": 9,
+        "contagem": {
+          "tabela": 8,
+          "texto": 1,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 10,
+        "total": 16,
+        "contagem": {
+          "tabela": 16,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 11,
+        "total": 20,
+        "contagem": {
+          "tabela": 19,
+          "texto": 1,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 12,
+        "total": 24,
+        "contagem": {
+          "tabela": 24,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 13,
+        "total": 19,
+        "contagem": {
+          "tabela": 17,
+          "texto": 2,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 14,
+        "total": 8,
+        "contagem": {
+          "tabela": 0,
+          "texto": 1,
+          "grafico": 4,
+          "outra pagina": 2,
+          "ausente": 1
+        },
+        "amostra_ausente": [
+          "75,0"
+        ],
+        "sinalizada": false
+      },
+      {
+        "pagina": 15,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      }
+    ],
+    "table_comparison": {
+      "before": 7,
+      "after": 7,
+      "groups": {
+        "idêntica": 7
+      }
+    },
+    "numeric_digits_comparison": {
+      "removed": {},
+      "added": {}
+    },
+    "baseline_coverage": [
+      {
+        "pagina": 1,
+        "total": 1,
+        "contagem": {
+          "tabela": 0,
+          "texto": 1,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 2,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 3,
+        "total": 12,
+        "contagem": {
+          "tabela": 0,
+          "texto": 11,
+          "grafico": 0,
+          "outra pagina": 1,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 4,
+        "total": 45,
+        "contagem": {
+          "tabela": 45,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 5,
+        "total": 10,
+        "contagem": {
+          "tabela": 10,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 6,
+        "total": 6,
+        "contagem": {
+          "tabela": 6,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 7,
+        "total": 89,
+        "contagem": {
+          "tabela": 89,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 8,
+        "total": 16,
+        "contagem": {
+          "tabela": 16,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 9,
+        "total": 9,
+        "contagem": {
+          "tabela": 8,
+          "texto": 1,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 10,
+        "total": 16,
+        "contagem": {
+          "tabela": 16,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 11,
+        "total": 20,
+        "contagem": {
+          "tabela": 19,
+          "texto": 1,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 12,
+        "total": 24,
+        "contagem": {
+          "tabela": 24,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 13,
+        "total": 19,
+        "contagem": {
+          "tabela": 17,
+          "texto": 2,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 14,
+        "total": 8,
+        "contagem": {
+          "tabela": 0,
+          "texto": 1,
+          "grafico": 4,
+          "outra pagina": 2,
+          "ausente": 1
+        },
+        "amostra_ausente": [
+          "75,0"
+        ],
+        "sinalizada": false
+      },
+      {
+        "pagina": 15,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      }
+    ],
+    "chart_comparison": {
+      "before": 9,
+      "after": 9,
+      "identical_content": 9,
+      "changed_or_missing_before": [],
+      "changed_or_new_after": []
+    }
+  },
+  {
+    "slug": "direcional-3T26",
+    "status": "success",
+    "seconds": 109.08,
+    "execution_id": "teste-ocr-v5-direcional-3T26-20261130T015244Z",
+    "inventory_summary": {
+      "sections": 21,
+      "blocks": 43,
+      "tables": 5,
+      "charts": 3,
+      "metrics": 10,
+      "cases": 21,
+      "text_candidates": 15,
+      "text_structures": 0,
+      "semantic_markdown_available": false
+    },
+    "reported_pages": 6,
+    "missing_artifact_paths": [],
+    "latin_model_in_log": true,
+    "traceback_in_log": false,
+    "text_structure_errors": [],
+    "tables": 5,
+    "table_rows": 36,
+    "charts": 3,
+    "artifacts": 49,
+    "invalid_json": [],
+    "pdf_pages": 6,
+    "coverage": [
+      {
+        "pagina": 1,
+        "total": 4,
+        "contagem": {
+          "tabela": 0,
+          "texto": 4,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 2,
+        "total": 80,
+        "contagem": {
+          "tabela": 71,
+          "texto": 9,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 3,
+        "total": 94,
+        "contagem": {
+          "tabela": 80,
+          "texto": 0,
+          "grafico": 8,
+          "outra pagina": 0,
+          "ausente": 6
+        },
+        "amostra_ausente": [
+          "1.065",
+          "1.302",
+          "1.642",
+          "1.655",
+          "2.659",
+          "2.835"
+        ],
+        "sinalizada": true
+      },
+      {
+        "pagina": 4,
+        "total": 40,
+        "contagem": {
+          "tabela": 36,
+          "texto": 4,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 5,
+        "total": 3,
+        "contagem": {
+          "tabela": 1,
+          "texto": 2,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 6,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      }
+    ],
+    "table_comparison": {
+      "before": 5,
+      "after": 5,
+      "groups": {
+        "idêntica": 5
+      }
+    },
+    "numeric_digits_comparison": {
+      "removed": {},
+      "added": {}
+    },
+    "baseline_coverage": [
+      {
+        "pagina": 1,
+        "total": 4,
+        "contagem": {
+          "tabela": 0,
+          "texto": 4,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 2,
+        "total": 80,
+        "contagem": {
+          "tabela": 71,
+          "texto": 9,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 3,
+        "total": 94,
+        "contagem": {
+          "tabela": 80,
+          "texto": 0,
+          "grafico": 8,
+          "outra pagina": 0,
+          "ausente": 6
+        },
+        "amostra_ausente": [
+          "1.065",
+          "1.302",
+          "1.642",
+          "1.655",
+          "2.659",
+          "2.835"
+        ],
+        "sinalizada": true
+      },
+      {
+        "pagina": 4,
+        "total": 40,
+        "contagem": {
+          "tabela": 36,
+          "texto": 4,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 5,
+        "total": 3,
+        "contagem": {
+          "tabela": 1,
+          "texto": 2,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 6,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      }
+    ],
+    "chart_comparison": {
+      "before": 3,
+      "after": 3,
+      "identical_content": 3,
+      "changed_or_missing_before": [],
+      "changed_or_new_after": []
+    }
+  },
+  {
+    "slug": "pacaembu-3T26",
+    "status": "success",
+    "seconds": 34.66,
+    "execution_id": "teste-ocr-v5-pacaembu-3T26-20261130T015433Z",
+    "inventory_summary": {
+      "sections": 25,
+      "blocks": 55,
+      "tables": 5,
+      "charts": 10,
+      "metrics": 33,
+      "cases": 25,
+      "text_candidates": 24,
+      "text_structures": 0,
+      "semantic_markdown_available": false
+    },
+    "reported_pages": 8,
+    "missing_artifact_paths": [],
+    "latin_model_in_log": true,
+    "traceback_in_log": false,
+    "text_structure_errors": [],
+    "tables": 5,
+    "table_rows": 20,
+    "charts": 10,
+    "artifacts": 77,
+    "invalid_json": [],
+    "pdf_pages": 8,
+    "coverage": [
+      {
+        "pagina": 1,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 2,
+        "total": 14,
+        "contagem": {
+          "tabela": 0,
+          "texto": 14,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 3,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 4,
+        "total": 47,
+        "contagem": {
+          "tabela": 47,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 5,
+        "total": 4,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 4
+        },
+        "amostra_ausente": [
+          "1.521",
+          "165,3",
+          "223,3",
+          "327,0"
+        ],
+        "sinalizada": false
+      },
+      {
+        "pagina": 6,
+        "total": 48,
+        "contagem": {
+          "tabela": 48,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 7,
+        "total": 31,
+        "contagem": {
+          "tabela": 24,
+          "texto": 4,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 3
+        },
+        "amostra_ausente": [
+          "32,9",
+          "38,1",
+          "39,5"
+        ],
+        "sinalizada": false
+      },
+      {
+        "pagina": 8,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      }
+    ],
+    "table_comparison": {
+      "before": 5,
+      "after": 5,
+      "groups": {
+        "idêntica": 5
+      }
+    },
+    "numeric_digits_comparison": {
+      "removed": {},
+      "added": {}
+    },
+    "baseline_coverage": [
+      {
+        "pagina": 1,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 2,
+        "total": 14,
+        "contagem": {
+          "tabela": 0,
+          "texto": 14,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 3,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 4,
+        "total": 47,
+        "contagem": {
+          "tabela": 47,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 5,
+        "total": 4,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 4
+        },
+        "amostra_ausente": [
+          "1.521",
+          "165,3",
+          "223,3",
+          "327,0"
+        ],
+        "sinalizada": false
+      },
+      {
+        "pagina": 6,
+        "total": 48,
+        "contagem": {
+          "tabela": 48,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 7,
+        "total": 31,
+        "contagem": {
+          "tabela": 24,
+          "texto": 4,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 3
+        },
+        "amostra_ausente": [
+          "32,9",
+          "38,1",
+          "39,5"
+        ],
+        "sinalizada": false
+      },
+      {
+        "pagina": 8,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      }
+    ],
+    "chart_comparison": {
+      "before": 10,
+      "after": 10,
+      "identical_content": 10,
+      "changed_or_missing_before": [],
+      "changed_or_new_after": []
+    }
+  },
+  {
+    "slug": "plano-plano-3T26",
+    "status": "success",
+    "seconds": 42.01,
+    "execution_id": "teste-ocr-v5-plano-plano-3T26-20261130T015507Z",
+    "inventory_summary": {
+      "sections": 39,
+      "blocks": 46,
+      "tables": 5,
+      "charts": 7,
+      "metrics": 40,
+      "cases": 39,
+      "text_candidates": 17,
+      "text_structures": 0,
+      "semantic_markdown_available": false
+    },
+    "reported_pages": 13,
+    "missing_artifact_paths": [],
+    "latin_model_in_log": true,
+    "traceback_in_log": false,
+    "text_structure_errors": [],
+    "tables": 5,
+    "table_rows": 39,
+    "charts": 7,
+    "artifacts": 65,
+    "invalid_json": [],
+    "pdf_pages": 13,
+    "coverage": [
+      {
+        "pagina": 1,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 2,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 3,
+        "total": 13,
+        "contagem": {
+          "tabela": 0,
+          "texto": 9,
+          "grafico": 0,
+          "outra pagina": 4,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 4,
+        "total": 58,
+        "contagem": {
+          "tabela": 54,
+          "texto": 4,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 5,
+        "total": 13,
+        "contagem": {
+          "tabela": 6,
+          "texto": 0,
+          "grafico": 7,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 6,
+        "total": 73,
+        "contagem": {
+          "tabela": 70,
+          "texto": 3,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 7,
+        "total": 16,
+        "contagem": {
+          "tabela": 4,
+          "texto": 3,
+          "grafico": 4,
+          "outra pagina": 0,
+          "ausente": 5
+        },
+        "amostra_ausente": [
+          "11,3",
+          "11,9",
+          "78,5",
+          "88,1",
+          "91,9"
+        ],
+        "sinalizada": true
+      },
+      {
+        "pagina": 8,
+        "total": 12,
+        "contagem": {
+          "tabela": 3,
+          "texto": 2,
+          "grafico": 6,
+          "outra pagina": 0,
+          "ausente": 1
+        },
+        "amostra_ausente": [
+          "53,0"
+        ],
+        "sinalizada": false
+      },
+      {
+        "pagina": 9,
+        "total": 13,
+        "contagem": {
+          "tabela": 0,
+          "texto": 5,
+          "grafico": 8,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 10,
+        "total": 23,
+        "contagem": {
+          "tabela": 18,
+          "texto": 0,
+          "grafico": 2,
+          "outra pagina": 0,
+          "ausente": 3
+        },
+        "amostra_ausente": [
+          "16,2",
+          "4.792",
+          "4.793"
+        ],
+        "sinalizada": false
+      },
+      {
+        "pagina": 11,
+        "total": 21,
+        "contagem": {
+          "tabela": 21,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 12,
+        "total": 7,
+        "contagem": {
+          "tabela": 5,
+          "texto": 2,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 13,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      }
+    ],
+    "table_comparison": {
+      "before": 5,
+      "after": 5,
+      "groups": {
+        "idêntica": 5
+      }
+    },
+    "numeric_digits_comparison": {
+      "removed": {},
+      "added": {}
+    },
+    "baseline_coverage": [
+      {
+        "pagina": 1,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 2,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 3,
+        "total": 13,
+        "contagem": {
+          "tabela": 0,
+          "texto": 9,
+          "grafico": 0,
+          "outra pagina": 4,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 4,
+        "total": 58,
+        "contagem": {
+          "tabela": 54,
+          "texto": 4,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 5,
+        "total": 13,
+        "contagem": {
+          "tabela": 6,
+          "texto": 0,
+          "grafico": 7,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 6,
+        "total": 73,
+        "contagem": {
+          "tabela": 70,
+          "texto": 3,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 7,
+        "total": 16,
+        "contagem": {
+          "tabela": 4,
+          "texto": 3,
+          "grafico": 4,
+          "outra pagina": 0,
+          "ausente": 5
+        },
+        "amostra_ausente": [
+          "11,3",
+          "11,9",
+          "78,5",
+          "88,1",
+          "91,9"
+        ],
+        "sinalizada": true
+      },
+      {
+        "pagina": 8,
+        "total": 12,
+        "contagem": {
+          "tabela": 3,
+          "texto": 2,
+          "grafico": 6,
+          "outra pagina": 0,
+          "ausente": 1
+        },
+        "amostra_ausente": [
+          "53,0"
+        ],
+        "sinalizada": false
+      },
+      {
+        "pagina": 9,
+        "total": 13,
+        "contagem": {
+          "tabela": 0,
+          "texto": 5,
+          "grafico": 8,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 10,
+        "total": 23,
+        "contagem": {
+          "tabela": 18,
+          "texto": 0,
+          "grafico": 2,
+          "outra pagina": 0,
+          "ausente": 3
+        },
+        "amostra_ausente": [
+          "16,2",
+          "4.792",
+          "4.793"
+        ],
+        "sinalizada": false
+      },
+      {
+        "pagina": 11,
+        "total": 21,
+        "contagem": {
+          "tabela": 21,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 12,
+        "total": 7,
+        "contagem": {
+          "tabela": 5,
+          "texto": 2,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 13,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      }
+    ],
+    "chart_comparison": {
+      "before": 7,
+      "after": 7,
+      "identical_content": 7,
+      "changed_or_missing_before": [],
+      "changed_or_new_after": []
+    }
+  },
+  {
+    "slug": "tenda-3T26",
+    "status": "success",
+    "seconds": 83.86,
+    "execution_id": "teste-ocr-v5-tenda-3T26-20261130T015549Z",
+    "inventory_summary": {
+      "sections": 30,
+      "blocks": 37,
+      "tables": 6,
+      "charts": 9,
+      "metrics": 6,
+      "cases": 30,
+      "text_candidates": 16,
+      "text_structures": 0,
+      "semantic_markdown_available": false
+    },
+    "reported_pages": 10,
+    "missing_artifact_paths": [],
+    "latin_model_in_log": true,
+    "traceback_in_log": false,
+    "text_structure_errors": [],
+    "tables": 6,
+    "table_rows": 115,
+    "charts": 9,
+    "artifacts": 77,
+    "invalid_json": [],
+    "pdf_pages": 10,
+    "coverage": [
+      {
+        "pagina": 1,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 2,
+        "total": 29,
+        "contagem": {
+          "tabela": 0,
+          "texto": 29,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": true
+      },
+      {
+        "pagina": 3,
+        "total": 84,
+        "contagem": {
+          "tabela": 82,
+          "texto": 2,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 4,
+        "total": 99,
+        "contagem": {
+          "tabela": 90,
+          "texto": 0,
+          "grafico": 8,
+          "outra pagina": 0,
+          "ausente": 1
+        },
+        "amostra_ausente": [
+          "1.572"
+        ],
+        "sinalizada": false
+      },
+      {
+        "pagina": 5,
+        "total": 5,
+        "contagem": {
+          "tabela": 1,
+          "texto": 1,
+          "grafico": 3,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 6,
+        "total": 214,
+        "contagem": {
+          "tabela": 214,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 7,
+        "total": 13,
+        "contagem": {
+          "tabela": 4,
+          "texto": 2,
+          "grafico": 6,
+          "outra pagina": 0,
+          "ausente": 1
+        },
+        "amostra_ausente": [
+          "1.466"
+        ],
+        "sinalizada": false
+      },
+      {
+        "pagina": 8,
+        "total": 78,
+        "contagem": {
+          "tabela": 74,
+          "texto": 0,
+          "grafico": 2,
+          "outra pagina": 1,
+          "ausente": 1
+        },
+        "amostra_ausente": [
+          "51,2"
+        ],
+        "sinalizada": false
+      },
+      {
+        "pagina": 9,
+        "total": 103,
+        "contagem": {
+          "tabela": 100,
+          "texto": 3,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 10,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      }
+    ],
+    "table_comparison": {
+      "before": 6,
+      "after": 6,
+      "groups": {
+        "idêntica": 5,
+        "sumiu": 1,
+        "nova": 1
+      }
+    },
+    "numeric_digits_comparison": {
+      "removed": {},
+      "added": {}
+    },
+    "baseline_coverage": [
+      {
+        "pagina": 1,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 2,
+        "total": 29,
+        "contagem": {
+          "tabela": 0,
+          "texto": 29,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": true
+      },
+      {
+        "pagina": 3,
+        "total": 84,
+        "contagem": {
+          "tabela": 82,
+          "texto": 2,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 4,
+        "total": 99,
+        "contagem": {
+          "tabela": 90,
+          "texto": 0,
+          "grafico": 8,
+          "outra pagina": 0,
+          "ausente": 1
+        },
+        "amostra_ausente": [
+          "1.572"
+        ],
+        "sinalizada": false
+      },
+      {
+        "pagina": 5,
+        "total": 5,
+        "contagem": {
+          "tabela": 1,
+          "texto": 1,
+          "grafico": 3,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 6,
+        "total": 214,
+        "contagem": {
+          "tabela": 214,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 7,
+        "total": 13,
+        "contagem": {
+          "tabela": 4,
+          "texto": 2,
+          "grafico": 6,
+          "outra pagina": 0,
+          "ausente": 1
+        },
+        "amostra_ausente": [
+          "1.466"
+        ],
+        "sinalizada": false
+      },
+      {
+        "pagina": 8,
+        "total": 78,
+        "contagem": {
+          "tabela": 74,
+          "texto": 0,
+          "grafico": 2,
+          "outra pagina": 1,
+          "ausente": 1
+        },
+        "amostra_ausente": [
+          "51,2"
+        ],
+        "sinalizada": false
+      },
+      {
+        "pagina": 9,
+        "total": 103,
+        "contagem": {
+          "tabela": 100,
+          "texto": 3,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      },
+      {
+        "pagina": 10,
+        "total": 0,
+        "contagem": {
+          "tabela": 0,
+          "texto": 0,
+          "grafico": 0,
+          "outra pagina": 0,
+          "ausente": 0
+        },
+        "amostra_ausente": [],
+        "sinalizada": false
+      }
+    ],
+    "chart_comparison": {
+      "before": 9,
+      "after": 9,
+      "identical_content": 9,
+      "changed_or_missing_before": [],
+      "changed_or_new_after": []
+    }
+  }
+]

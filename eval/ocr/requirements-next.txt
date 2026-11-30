@@ -1,0 +1,5 @@
+# Separate environment for the PP-OCRv6 experiment; keep baseline 3.8.1 intact.
+rapidocr==3.10.0
+onnxruntime==1.32.0
+Pillow==13.0.0
+psutil==7.2.2

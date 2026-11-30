@@ -1,0 +1,9 @@
+# Isolated experiment: do not install the project's full requirements.txt.
+rapidocr==3.8.1
+onnxruntime==1.32.0
+ocrmac==1.0.1
+Pillow==13.0.0
+psutil==7.2.2
+pypdfium2==5.15.2
+scipy==1.18.1
+numpy==2.5.5

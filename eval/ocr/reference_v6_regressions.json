@@ -1,0 +1,2393 @@
+{
+  "description": "OCR-only regression checks. Percentages transcribed visually from PDF page 6; month labels from PDF chronological rows, spatial boxes located using V5 tokens without taking recognized text as truth. No correction of OCR results.",
+  "checks": [
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Jan",
+      "kind": "month_exact",
+      "expected": "Jan",
+      "region": [
+        0.01538043551146984,
+        0.08044153550267219,
+        0.051195652335882184,
+        0.0924415355026722
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Fev",
+      "kind": "month_exact",
+      "expected": "Fev",
+      "region": [
+        0.01538043551146984,
+        0.0945544438958168,
+        0.05051630467176437,
+        0.10655444389581681
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Mar",
+      "kind": "month_exact",
+      "expected": "Mar",
+      "region": [
+        0.014701085984706878,
+        0.10866734111309051,
+        0.051875,
+        0.12066734111309052
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Abr",
+      "kind": "month_exact",
+      "expected": "Abr",
+      "region": [
+        0.016059783175587653,
+        0.12328428128361701,
+        0.04983695328235626,
+        0.13528428128361702
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Mai",
+      "kind": "month_exact",
+      "expected": "Mai",
+      "region": [
+        0.01538043551146984,
+        0.13790121400356292,
+        0.051195652335882184,
+        0.14990121400356293
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Jun",
+      "kind": "month_exact",
+      "expected": "Jun",
+      "region": [
+        0.016059783175587653,
+        0.15251815044879913,
+        0.051195652335882184,
+        0.16451815044879914
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Jul",
+      "kind": "month_exact",
+      "expected": "Jul",
+      "region": [
+        0.01538043551146984,
+        0.16663105511665344,
+        0.04779891401529312,
+        0.17863105511665345
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Ago",
+      "kind": "month_exact",
+      "expected": "Ago",
+      "region": [
+        0.014021738320589065,
+        0.18175202333927154,
+        0.053233695328235624,
+        0.19375202333927155
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Set",
+      "kind": "month_exact",
+      "expected": "Set",
+      "region": [
+        0.016739130839705466,
+        0.1956129121184349,
+        0.04983695328235626,
+        0.2076129121184349
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Out",
+      "kind": "month_exact",
+      "expected": "Out",
+      "region": [
+        0.016059783175587653,
+        0.20997783267498016,
+        0.051195652335882184,
+        0.22197783267498017
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Nov",
+      "kind": "month_exact",
+      "expected": "Nov",
+      "region": [
+        0.01538043551146984,
+        0.22459476912021636,
+        0.051875,
+        0.23659476912021637
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Dez",
+      "kind": "month_exact",
+      "expected": "Dez",
+      "region": [
+        0.01538043551146984,
+        0.23921169811487197,
+        0.05255434766411781,
+        0.251211698114872
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Jan",
+      "kind": "month_exact",
+      "expected": "Jan",
+      "region": [
+        0.01538043551146984,
+        0.346570578455925,
+        0.051195652335882184,
+        0.358570578455925
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Fev",
+      "kind": "month_exact",
+      "expected": "Fev",
+      "region": [
+        0.014021738320589065,
+        0.3611875149011612,
+        0.051195652335882184,
+        0.3731875149011612
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Mar",
+      "kind": "month_exact",
+      "expected": "Mar",
+      "region": [
+        0.014701085984706878,
+        0.3753004344701767,
+        0.051875,
+        0.3873004344701767
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Abr",
+      "kind": "month_exact",
+      "expected": "Abr",
+      "region": [
+        0.016059783175587653,
+        0.3899173560142517,
+        0.04983695328235626,
+        0.4019173560142517
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Mai",
+      "kind": "month_exact",
+      "expected": "Mai",
+      "region": [
+        0.01538043551146984,
+        0.4045342924594879,
+        0.051195652335882184,
+        0.4165342924594879
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Jun",
+      "kind": "month_exact",
+      "expected": "Jun",
+      "region": [
+        0.016059783175587653,
+        0.4186472120285034,
+        0.051195652335882184,
+        0.4306472120285034
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Jul",
+      "kind": "month_exact",
+      "expected": "Jul",
+      "region": [
+        0.01538043551146984,
+        0.43326411867141723,
+        0.04847826167941093,
+        0.44526411867141724
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Ago",
+      "kind": "month_exact",
+      "expected": "Ago",
+      "region": [
+        0.014021738320589065,
+        0.44838510179519653,
+        0.053233695328235624,
+        0.46038510179519654
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Set",
+      "kind": "month_exact",
+      "expected": "Set",
+      "region": [
+        0.016739130839705466,
+        0.4622459831237793,
+        0.04983695328235626,
+        0.4742459831237793
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Out",
+      "kind": "month_exact",
+      "expected": "Out",
+      "region": [
+        0.01538043551146984,
+        0.47661091113090515,
+        0.051195652335882184,
+        0.48861091113090516
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Nov",
+      "kind": "month_exact",
+      "expected": "Nov",
+      "region": [
+        0.014701085984706878,
+        0.4909758242368698,
+        0.051875,
+        0.5029758242368698
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Dez",
+      "kind": "month_exact",
+      "expected": "Dez",
+      "region": [
+        0.01538043551146984,
+        0.5058447542190552,
+        0.05255434766411781,
+        0.5178447542190552
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Jan",
+      "kind": "month_exact",
+      "expected": "Jan",
+      "region": [
+        0.061761359572410586,
+        0.18906048411130905,
+        0.09661931276321412,
+        0.20106048411130906
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Fev",
+      "kind": "month_exact",
+      "expected": "Fev",
+      "region": [
+        0.06247158616781235,
+        0.20140927755832672,
+        0.09590908616781235,
+        0.21340927755832673
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Mar",
+      "kind": "month_exact",
+      "expected": "Mar",
+      "region": [
+        0.061761359572410586,
+        0.2137580561041832,
+        0.09661931276321412,
+        0.2257580561041832
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Abr",
+      "kind": "month_exact",
+      "expected": "Abr",
+      "region": [
+        0.06247158616781235,
+        0.22661088877916336,
+        0.09590908616781235,
+        0.23861088877916337
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Mai",
+      "kind": "month_exact",
+      "expected": "Mai",
+      "region": [
+        0.06247158616781235,
+        0.23870766633749008,
+        0.09590908616781235,
+        0.2507076663374901
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Jun",
+      "kind": "month_exact",
+      "expected": "Jun",
+      "region": [
+        0.06247158616781235,
+        0.2513084682226181,
+        0.09590908616781235,
+        0.2633084682226181
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Jul",
+      "kind": "month_exact",
+      "expected": "Jul",
+      "region": [
+        0.061761359572410586,
+        0.2634052457809448,
+        0.09377840638160706,
+        0.27540524578094483
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Ago",
+      "kind": "month_exact",
+      "expected": "Ago",
+      "region": [
+        0.061761359572410586,
+        0.27651007199287414,
+        0.09732953935861588,
+        0.28851007199287415
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Set",
+      "kind": "month_exact",
+      "expected": "Set",
+      "region": [
+        0.0631818127632141,
+        0.2883548262119293,
+        0.09519885957241059,
+        0.3003548262119293
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Out",
+      "kind": "month_exact",
+      "expected": "Out",
+      "region": [
+        0.06247158616781235,
+        0.3012076588869095,
+        0.09590908616781235,
+        0.3132076588869095
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Nov",
+      "kind": "month_exact",
+      "expected": "Nov",
+      "region": [
+        0.061761359572410586,
+        0.31305241310596466,
+        0.09732953935861588,
+        0.32505241310596467
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "poupanca",
+      "row": "Dez",
+      "kind": "month_exact",
+      "expected": "Dez",
+      "region": [
+        0.06247158616781235,
+        0.3259052457809448,
+        0.09661931276321412,
+        0.33790524578094483
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Jan",
+      "kind": "month_exact",
+      "expected": "Jan",
+      "region": [
+        0.06105113297700882,
+        0.4188991906642914,
+        0.09661931276321412,
+        0.4308991906642914
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Fev",
+      "kind": "month_exact",
+      "expected": "Fev",
+      "region": [
+        0.061761359572410586,
+        0.43124797666072845,
+        0.09590908616781235,
+        0.44324797666072846
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Mar",
+      "kind": "month_exact",
+      "expected": "Mar",
+      "region": [
+        0.06034090638160706,
+        0.44334475421905517,
+        0.09803977340459824,
+        0.4553447542190552
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Abr",
+      "kind": "month_exact",
+      "expected": "Abr",
+      "region": [
+        0.061761359572410586,
+        0.455945578455925,
+        0.09519885957241059,
+        0.467945578455925
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Mai",
+      "kind": "month_exact",
+      "expected": "Mai",
+      "region": [
+        0.06247158616781235,
+        0.4685463877916336,
+        0.09590908616781235,
+        0.4805463877916336
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Jun",
+      "kind": "month_exact",
+      "expected": "Jun",
+      "region": [
+        0.06247158616781235,
+        0.48114716732501983,
+        0.09590908616781235,
+        0.49314716732501984
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Jul",
+      "kind": "month_exact",
+      "expected": "Jul",
+      "region": [
+        0.061761359572410586,
+        0.49324394488334655,
+        0.09377840638160706,
+        0.5052439448833466
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Ago",
+      "kind": "month_exact",
+      "expected": "Ago",
+      "region": [
+        0.061761359572410586,
+        0.5060967924594879,
+        0.09732953935861588,
+        0.5180967924594879
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Set",
+      "kind": "month_exact",
+      "expected": "Set",
+      "region": [
+        0.0631818127632141,
+        0.5181935551166534,
+        0.09519885957241059,
+        0.5301935551166534
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Out",
+      "kind": "month_exact",
+      "expected": "Out",
+      "region": [
+        0.06247158616781235,
+        0.5310463728904724,
+        0.09590908616781235,
+        0.5430463728904724
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Nov",
+      "kind": "month_exact",
+      "expected": "Nov",
+      "region": [
+        0.061761359572410586,
+        0.54289115691185,
+        0.09732953935861588,
+        0.55489115691185
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p7-region0-scale3.png",
+      "section": "financiamentos",
+      "row": "Dez",
+      "kind": "month_exact",
+      "expected": "Dez",
+      "region": [
+        0.061761359572410586,
+        0.5554919364452362,
+        0.09732953935861588,
+        0.5674919364452362
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "CDI",
+      "field": "2018",
+      "kind": "percentage_exact",
+      "expected": "6,42%",
+      "region": [
+        0.272,
+        0.213,
+        0.351,
+        0.312
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "CDI",
+      "field": "2019",
+      "kind": "percentage_exact",
+      "expected": "5,96%",
+      "region": [
+        0.351,
+        0.213,
+        0.43,
+        0.312
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "CDI",
+      "field": "2020",
+      "kind": "percentage_exact",
+      "expected": "2,76%",
+      "region": [
+        0.43,
+        0.213,
+        0.509,
+        0.312
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "CDI",
+      "field": "2021",
+      "kind": "percentage_exact",
+      "expected": "4,42%",
+      "region": [
+        0.509,
+        0.213,
+        0.589,
+        0.312
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "CDI",
+      "field": "2022",
+      "kind": "percentage_exact",
+      "expected": "12,39%",
+      "region": [
+        0.589,
+        0.213,
+        0.667,
+        0.312
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "CDI",
+      "field": "2023",
+      "kind": "percentage_exact",
+      "expected": "13,04%",
+      "region": [
+        0.667,
+        0.213,
+        0.747,
+        0.312
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "CDI",
+      "field": "2024",
+      "kind": "percentage_exact",
+      "expected": "10,88%",
+      "region": [
+        0.747,
+        0.213,
+        0.826,
+        0.312
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "CDI",
+      "field": "2025",
+      "kind": "percentage_exact",
+      "expected": "14,32%",
+      "region": [
+        0.826,
+        0.213,
+        0.905,
+        0.312
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "CDI",
+      "field": "2026",
+      "kind": "percentage_exact",
+      "expected": "8,14%",
+      "region": [
+        0.905,
+        0.213,
+        0.979,
+        0.312
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca antiga",
+      "field": "2018",
+      "kind": "percentage_exact",
+      "expected": "6,17%",
+      "region": [
+        0.272,
+        0.312,
+        0.351,
+        0.41
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca antiga",
+      "field": "2019",
+      "kind": "percentage_exact",
+      "expected": "6,17%",
+      "region": [
+        0.351,
+        0.312,
+        0.43,
+        0.41
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca antiga",
+      "field": "2020",
+      "kind": "percentage_exact",
+      "expected": "6,17%",
+      "region": [
+        0.43,
+        0.312,
+        0.509,
+        0.41
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca antiga",
+      "field": "2021",
+      "kind": "percentage_exact",
+      "expected": "6,22%",
+      "region": [
+        0.509,
+        0.312,
+        0.589,
+        0.41
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca antiga",
+      "field": "2022",
+      "kind": "percentage_exact",
+      "expected": "7,90%",
+      "region": [
+        0.589,
+        0.312,
+        0.667,
+        0.41
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca antiga",
+      "field": "2023",
+      "kind": "percentage_exact",
+      "expected": "8,04%",
+      "region": [
+        0.667,
+        0.312,
+        0.747,
+        0.41
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca antiga",
+      "field": "2024",
+      "kind": "percentage_exact",
+      "expected": "7,03%",
+      "region": [
+        0.747,
+        0.312,
+        0.826,
+        0.41
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca antiga",
+      "field": "2025",
+      "kind": "percentage_exact",
+      "expected": "8,26%",
+      "region": [
+        0.826,
+        0.312,
+        0.905,
+        0.41
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca antiga",
+      "field": "2026",
+      "kind": "percentage_exact",
+      "expected": "4,75%",
+      "region": [
+        0.905,
+        0.312,
+        0.979,
+        0.41
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca nova",
+      "field": "2018",
+      "kind": "percentage_exact",
+      "expected": "4,62%",
+      "region": [
+        0.272,
+        0.41,
+        0.351,
+        0.509
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca nova",
+      "field": "2019",
+      "kind": "percentage_exact",
+      "expected": "4,26%",
+      "region": [
+        0.351,
+        0.41,
+        0.43,
+        0.509
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca nova",
+      "field": "2020",
+      "kind": "percentage_exact",
+      "expected": "2,11%",
+      "region": [
+        0.43,
+        0.41,
+        0.509,
+        0.509
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca nova",
+      "field": "2021",
+      "kind": "percentage_exact",
+      "expected": "2,99%",
+      "region": [
+        0.509,
+        0.41,
+        0.589,
+        0.509
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca nova",
+      "field": "2022",
+      "kind": "percentage_exact",
+      "expected": "7,90%",
+      "region": [
+        0.589,
+        0.41,
+        0.667,
+        0.509
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca nova",
+      "field": "2023",
+      "kind": "percentage_exact",
+      "expected": "8,04%",
+      "region": [
+        0.667,
+        0.41,
+        0.747,
+        0.509
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca nova",
+      "field": "2024",
+      "kind": "percentage_exact",
+      "expected": "7,03%",
+      "region": [
+        0.747,
+        0.41,
+        0.826,
+        0.509
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca nova",
+      "field": "2025",
+      "kind": "percentage_exact",
+      "expected": "8,26%",
+      "region": [
+        0.826,
+        0.41,
+        0.905,
+        0.509
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca nova",
+      "field": "2026",
+      "kind": "percentage_exact",
+      "expected": "4,75%",
+      "region": [
+        0.905,
+        0.41,
+        0.979,
+        0.509
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Fundo DI",
+      "field": "2018",
+      "kind": "percentage_exact",
+      "expected": "6,25%",
+      "region": [
+        0.272,
+        0.509,
+        0.351,
+        0.608
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Fundo DI",
+      "field": "2019",
+      "kind": "percentage_exact",
+      "expected": "5,74%",
+      "region": [
+        0.351,
+        0.509,
+        0.43,
+        0.608
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Fundo DI",
+      "field": "2020",
+      "kind": "percentage_exact",
+      "expected": "2,19%",
+      "region": [
+        0.43,
+        0.509,
+        0.509,
+        0.608
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Fundo DI",
+      "field": "2021",
+      "kind": "percentage_exact",
+      "expected": "4,84%",
+      "region": [
+        0.509,
+        0.509,
+        0.589,
+        0.608
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Fundo DI",
+      "field": "2022",
+      "kind": "percentage_exact",
+      "expected": "12,84%",
+      "region": [
+        0.589,
+        0.509,
+        0.667,
+        0.608
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Fundo DI",
+      "field": "2023",
+      "kind": "percentage_exact",
+      "expected": "12,84%",
+      "region": [
+        0.667,
+        0.509,
+        0.747,
+        0.608
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Fundo DI",
+      "field": "2024",
+      "kind": "percentage_exact",
+      "expected": "11,12%",
+      "region": [
+        0.747,
+        0.509,
+        0.826,
+        0.608
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Fundo DI",
+      "field": "2025",
+      "kind": "percentage_exact",
+      "expected": "14,38%",
+      "region": [
+        0.826,
+        0.509,
+        0.905,
+        0.608
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Fundo DI",
+      "field": "2026",
+      "kind": "percentage_exact",
+      "expected": "8,14%",
+      "region": [
+        0.905,
+        0.509,
+        0.979,
+        0.608
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Ibovespa",
+      "field": "2018",
+      "kind": "percentage_exact",
+      "expected": "15,03%",
+      "region": [
+        0.272,
+        0.608,
+        0.351,
+        0.707
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Ibovespa",
+      "field": "2019",
+      "kind": "percentage_exact",
+      "expected": "31,58%",
+      "region": [
+        0.351,
+        0.608,
+        0.43,
+        0.707
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Ibovespa",
+      "field": "2020",
+      "kind": "percentage_exact",
+      "expected": "2,92%",
+      "region": [
+        0.43,
+        0.608,
+        0.509,
+        0.707
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Ibovespa",
+      "field": "2021",
+      "kind": "percentage_exact",
+      "expected": "-11,93%",
+      "region": [
+        0.509,
+        0.608,
+        0.589,
+        0.707
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Ibovespa",
+      "field": "2022",
+      "kind": "percentage_exact",
+      "expected": "4,69%",
+      "region": [
+        0.589,
+        0.608,
+        0.667,
+        0.707
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Ibovespa",
+      "field": "2023",
+      "kind": "percentage_exact",
+      "expected": "22,28%",
+      "region": [
+        0.667,
+        0.608,
+        0.747,
+        0.707
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Ibovespa",
+      "field": "2024",
+      "kind": "percentage_exact",
+      "expected": "-10,36%",
+      "region": [
+        0.747,
+        0.608,
+        0.826,
+        0.707
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Ibovespa",
+      "field": "2025",
+      "kind": "percentage_exact",
+      "expected": "33,95%",
+      "region": [
+        0.826,
+        0.608,
+        0.905,
+        0.707
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Ibovespa",
+      "field": "2026",
+      "kind": "percentage_exact",
+      "expected": "10,47%",
+      "region": [
+        0.905,
+        0.608,
+        0.979,
+        0.707
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Indice Imobiliario",
+      "field": "2018",
+      "kind": "percentage_exact",
+      "expected": "6,98%",
+      "region": [
+        0.272,
+        0.707,
+        0.351,
+        0.806
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Indice Imobiliario",
+      "field": "2019",
+      "kind": "percentage_exact",
+      "expected": "70,62%",
+      "region": [
+        0.351,
+        0.707,
+        0.43,
+        0.806
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Indice Imobiliario",
+      "field": "2020",
+      "kind": "percentage_exact",
+      "expected": "-24,27%",
+      "region": [
+        0.43,
+        0.707,
+        0.509,
+        0.806
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Indice Imobiliario",
+      "field": "2021",
+      "kind": "percentage_exact",
+      "expected": "-31,14%",
+      "region": [
+        0.509,
+        0.707,
+        0.589,
+        0.806
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Indice Imobiliario",
+      "field": "2022",
+      "kind": "percentage_exact",
+      "expected": "-8,95%",
+      "region": [
+        0.589,
+        0.707,
+        0.667,
+        0.806
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Indice Imobiliario",
+      "field": "2023",
+      "kind": "percentage_exact",
+      "expected": "53,27%",
+      "region": [
+        0.667,
+        0.707,
+        0.747,
+        0.806
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Indice Imobiliario",
+      "field": "2024",
+      "kind": "percentage_exact",
+      "expected": "-24,95%",
+      "region": [
+        0.747,
+        0.707,
+        0.826,
+        0.806
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Indice Imobiliario",
+      "field": "2025",
+      "kind": "percentage_exact",
+      "expected": "73,50%",
+      "region": [
+        0.826,
+        0.707,
+        0.905,
+        0.806
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Indice Imobiliario",
+      "field": "2026",
+      "kind": "percentage_exact",
+      "expected": "-4,58%",
+      "region": [
+        0.905,
+        0.707,
+        0.979,
+        0.806
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "IPCA",
+      "field": "2018",
+      "kind": "percentage_exact",
+      "expected": "3,75%",
+      "region": [
+        0.272,
+        0.806,
+        0.351,
+        0.898
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "IPCA",
+      "field": "2019",
+      "kind": "percentage_exact",
+      "expected": "4,31%",
+      "region": [
+        0.351,
+        0.806,
+        0.43,
+        0.898
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "IPCA",
+      "field": "2020",
+      "kind": "percentage_exact",
+      "expected": "4,52%",
+      "region": [
+        0.43,
+        0.806,
+        0.509,
+        0.898
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "IPCA",
+      "field": "2021",
+      "kind": "percentage_exact",
+      "expected": "10,06%",
+      "region": [
+        0.509,
+        0.806,
+        0.589,
+        0.898
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "IPCA",
+      "field": "2022",
+      "kind": "percentage_exact",
+      "expected": "5,79%",
+      "region": [
+        0.589,
+        0.806,
+        0.667,
+        0.898
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "IPCA",
+      "field": "2023",
+      "kind": "percentage_exact",
+      "expected": "4,62%",
+      "region": [
+        0.667,
+        0.806,
+        0.747,
+        0.898
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "IPCA",
+      "field": "2024",
+      "kind": "percentage_exact",
+      "expected": "4,83%",
+      "region": [
+        0.747,
+        0.806,
+        0.826,
+        0.898
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "IPCA",
+      "field": "2025",
+      "kind": "percentage_exact",
+      "expected": "4,26%",
+      "region": [
+        0.826,
+        0.806,
+        0.905,
+        0.898
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-07-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "IPCA",
+      "field": "2026",
+      "kind": "percentage_exact",
+      "expected": "3,44%",
+      "region": [
+        0.905,
+        0.806,
+        0.979,
+        0.898
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "CDI",
+      "field": "2018",
+      "kind": "percentage_exact",
+      "expected": "6,42%",
+      "region": [
+        0.272,
+        0.213,
+        0.351,
+        0.312
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "CDI",
+      "field": "2019",
+      "kind": "percentage_exact",
+      "expected": "5,96%",
+      "region": [
+        0.351,
+        0.213,
+        0.43,
+        0.312
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "CDI",
+      "field": "2020",
+      "kind": "percentage_exact",
+      "expected": "2,76%",
+      "region": [
+        0.43,
+        0.213,
+        0.509,
+        0.312
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "CDI",
+      "field": "2021",
+      "kind": "percentage_exact",
+      "expected": "4,42%",
+      "region": [
+        0.509,
+        0.213,
+        0.589,
+        0.312
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "CDI",
+      "field": "2022",
+      "kind": "percentage_exact",
+      "expected": "12,39%",
+      "region": [
+        0.589,
+        0.213,
+        0.667,
+        0.312
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "CDI",
+      "field": "2023",
+      "kind": "percentage_exact",
+      "expected": "13,04%",
+      "region": [
+        0.667,
+        0.213,
+        0.747,
+        0.312
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "CDI",
+      "field": "2024",
+      "kind": "percentage_exact",
+      "expected": "10,88%",
+      "region": [
+        0.747,
+        0.213,
+        0.826,
+        0.312
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "CDI",
+      "field": "2025",
+      "kind": "percentage_exact",
+      "expected": "14,32%",
+      "region": [
+        0.826,
+        0.213,
+        0.905,
+        0.312
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "CDI",
+      "field": "2026",
+      "kind": "percentage_exact",
+      "expected": "9,32%",
+      "region": [
+        0.905,
+        0.213,
+        0.979,
+        0.312
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca antiga",
+      "field": "2018",
+      "kind": "percentage_exact",
+      "expected": "6,17%",
+      "region": [
+        0.272,
+        0.312,
+        0.351,
+        0.41
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca antiga",
+      "field": "2019",
+      "kind": "percentage_exact",
+      "expected": "6,17%",
+      "region": [
+        0.351,
+        0.312,
+        0.43,
+        0.41
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca antiga",
+      "field": "2020",
+      "kind": "percentage_exact",
+      "expected": "6,17%",
+      "region": [
+        0.43,
+        0.312,
+        0.509,
+        0.41
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca antiga",
+      "field": "2021",
+      "kind": "percentage_exact",
+      "expected": "6,22%",
+      "region": [
+        0.509,
+        0.312,
+        0.589,
+        0.41
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca antiga",
+      "field": "2022",
+      "kind": "percentage_exact",
+      "expected": "7,90%",
+      "region": [
+        0.589,
+        0.312,
+        0.667,
+        0.41
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca antiga",
+      "field": "2023",
+      "kind": "percentage_exact",
+      "expected": "8,04%",
+      "region": [
+        0.667,
+        0.312,
+        0.747,
+        0.41
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca antiga",
+      "field": "2024",
+      "kind": "percentage_exact",
+      "expected": "7,03%",
+      "region": [
+        0.747,
+        0.312,
+        0.826,
+        0.41
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca antiga",
+      "field": "2025",
+      "kind": "percentage_exact",
+      "expected": "8,26%",
+      "region": [
+        0.826,
+        0.312,
+        0.905,
+        0.41
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca antiga",
+      "field": "2026",
+      "kind": "percentage_exact",
+      "expected": "5,45%",
+      "region": [
+        0.905,
+        0.312,
+        0.979,
+        0.41
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca nova",
+      "field": "2018",
+      "kind": "percentage_exact",
+      "expected": "4,62%",
+      "region": [
+        0.272,
+        0.41,
+        0.351,
+        0.509
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca nova",
+      "field": "2019",
+      "kind": "percentage_exact",
+      "expected": "4,26%",
+      "region": [
+        0.351,
+        0.41,
+        0.43,
+        0.509
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca nova",
+      "field": "2020",
+      "kind": "percentage_exact",
+      "expected": "2,11%",
+      "region": [
+        0.43,
+        0.41,
+        0.509,
+        0.509
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca nova",
+      "field": "2021",
+      "kind": "percentage_exact",
+      "expected": "2,99%",
+      "region": [
+        0.509,
+        0.41,
+        0.589,
+        0.509
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca nova",
+      "field": "2022",
+      "kind": "percentage_exact",
+      "expected": "7,90%",
+      "region": [
+        0.589,
+        0.41,
+        0.667,
+        0.509
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca nova",
+      "field": "2023",
+      "kind": "percentage_exact",
+      "expected": "8,04%",
+      "region": [
+        0.667,
+        0.41,
+        0.747,
+        0.509
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca nova",
+      "field": "2024",
+      "kind": "percentage_exact",
+      "expected": "7,03%",
+      "region": [
+        0.747,
+        0.41,
+        0.826,
+        0.509
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca nova",
+      "field": "2025",
+      "kind": "percentage_exact",
+      "expected": "8,26%",
+      "region": [
+        0.826,
+        0.41,
+        0.905,
+        0.509
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Poupanca nova",
+      "field": "2026",
+      "kind": "percentage_exact",
+      "expected": "5,45%",
+      "region": [
+        0.905,
+        0.41,
+        0.979,
+        0.509
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Fundo DI",
+      "field": "2018",
+      "kind": "percentage_exact",
+      "expected": "6,25%",
+      "region": [
+        0.272,
+        0.509,
+        0.351,
+        0.608
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Fundo DI",
+      "field": "2019",
+      "kind": "percentage_exact",
+      "expected": "5,74%",
+      "region": [
+        0.351,
+        0.509,
+        0.43,
+        0.608
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Fundo DI",
+      "field": "2020",
+      "kind": "percentage_exact",
+      "expected": "2,19%",
+      "region": [
+        0.43,
+        0.509,
+        0.509,
+        0.608
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Fundo DI",
+      "field": "2021",
+      "kind": "percentage_exact",
+      "expected": "4,84%",
+      "region": [
+        0.509,
+        0.509,
+        0.589,
+        0.608
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Fundo DI",
+      "field": "2022",
+      "kind": "percentage_exact",
+      "expected": "12,84%",
+      "region": [
+        0.589,
+        0.509,
+        0.667,
+        0.608
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Fundo DI",
+      "field": "2023",
+      "kind": "percentage_exact",
+      "expected": "12,84%",
+      "region": [
+        0.667,
+        0.509,
+        0.747,
+        0.608
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Fundo DI",
+      "field": "2024",
+      "kind": "percentage_exact",
+      "expected": "11,12%",
+      "region": [
+        0.747,
+        0.509,
+        0.826,
+        0.608
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Fundo DI",
+      "field": "2025",
+      "kind": "percentage_exact",
+      "expected": "14,38%",
+      "region": [
+        0.826,
+        0.509,
+        0.905,
+        0.608
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Fundo DI",
+      "field": "2026",
+      "kind": "percentage_exact",
+      "expected": "9,33%",
+      "region": [
+        0.905,
+        0.509,
+        0.979,
+        0.608
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Ibovespa",
+      "field": "2018",
+      "kind": "percentage_exact",
+      "expected": "15,03%",
+      "region": [
+        0.272,
+        0.608,
+        0.351,
+        0.707
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Ibovespa",
+      "field": "2019",
+      "kind": "percentage_exact",
+      "expected": "31,58%",
+      "region": [
+        0.351,
+        0.608,
+        0.43,
+        0.707
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Ibovespa",
+      "field": "2020",
+      "kind": "percentage_exact",
+      "expected": "2,92%",
+      "region": [
+        0.43,
+        0.608,
+        0.509,
+        0.707
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Ibovespa",
+      "field": "2021",
+      "kind": "percentage_exact",
+      "expected": "-11,93%",
+      "region": [
+        0.509,
+        0.608,
+        0.589,
+        0.707
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Ibovespa",
+      "field": "2022",
+      "kind": "percentage_exact",
+      "expected": "4,69%",
+      "region": [
+        0.589,
+        0.608,
+        0.667,
+        0.707
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Ibovespa",
+      "field": "2023",
+      "kind": "percentage_exact",
+      "expected": "22,28%",
+      "region": [
+        0.667,
+        0.608,
+        0.747,
+        0.707
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Ibovespa",
+      "field": "2024",
+      "kind": "percentage_exact",
+      "expected": "-10,36%",
+      "region": [
+        0.747,
+        0.608,
+        0.826,
+        0.707
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Ibovespa",
+      "field": "2025",
+      "kind": "percentage_exact",
+      "expected": "33,95%",
+      "region": [
+        0.826,
+        0.608,
+        0.905,
+        0.707
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Ibovespa",
+      "field": "2026",
+      "kind": "percentage_exact",
+      "expected": "10,11%",
+      "region": [
+        0.905,
+        0.608,
+        0.979,
+        0.707
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Indice Imobiliario",
+      "field": "2018",
+      "kind": "percentage_exact",
+      "expected": "6,98%",
+      "region": [
+        0.272,
+        0.707,
+        0.351,
+        0.806
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Indice Imobiliario",
+      "field": "2019",
+      "kind": "percentage_exact",
+      "expected": "70,62%",
+      "region": [
+        0.351,
+        0.707,
+        0.43,
+        0.806
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Indice Imobiliario",
+      "field": "2020",
+      "kind": "percentage_exact",
+      "expected": "-24,27%",
+      "region": [
+        0.43,
+        0.707,
+        0.509,
+        0.806
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Indice Imobiliario",
+      "field": "2021",
+      "kind": "percentage_exact",
+      "expected": "-31,14%",
+      "region": [
+        0.509,
+        0.707,
+        0.589,
+        0.806
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Indice Imobiliario",
+      "field": "2022",
+      "kind": "percentage_exact",
+      "expected": "-8,95%",
+      "region": [
+        0.589,
+        0.707,
+        0.667,
+        0.806
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Indice Imobiliario",
+      "field": "2023",
+      "kind": "percentage_exact",
+      "expected": "53,27%",
+      "region": [
+        0.667,
+        0.707,
+        0.747,
+        0.806
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Indice Imobiliario",
+      "field": "2024",
+      "kind": "percentage_exact",
+      "expected": "-24,95%",
+      "region": [
+        0.747,
+        0.707,
+        0.826,
+        0.806
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Indice Imobiliario",
+      "field": "2025",
+      "kind": "percentage_exact",
+      "expected": "73,50%",
+      "region": [
+        0.826,
+        0.707,
+        0.905,
+        0.806
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "Indice Imobiliario",
+      "field": "2026",
+      "kind": "percentage_exact",
+      "expected": "-1,68%",
+      "region": [
+        0.905,
+        0.707,
+        0.979,
+        0.806
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "IPCA",
+      "field": "2018",
+      "kind": "percentage_exact",
+      "expected": "3,75%",
+      "region": [
+        0.272,
+        0.806,
+        0.351,
+        0.898
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "IPCA",
+      "field": "2019",
+      "kind": "percentage_exact",
+      "expected": "4,31%",
+      "region": [
+        0.351,
+        0.806,
+        0.43,
+        0.898
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "IPCA",
+      "field": "2020",
+      "kind": "percentage_exact",
+      "expected": "4,52%",
+      "region": [
+        0.43,
+        0.806,
+        0.509,
+        0.898
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "IPCA",
+      "field": "2021",
+      "kind": "percentage_exact",
+      "expected": "10,06%",
+      "region": [
+        0.509,
+        0.806,
+        0.589,
+        0.898
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "IPCA",
+      "field": "2022",
+      "kind": "percentage_exact",
+      "expected": "5,79%",
+      "region": [
+        0.589,
+        0.806,
+        0.667,
+        0.898
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "IPCA",
+      "field": "2023",
+      "kind": "percentage_exact",
+      "expected": "4,62%",
+      "region": [
+        0.667,
+        0.806,
+        0.747,
+        0.898
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "IPCA",
+      "field": "2024",
+      "kind": "percentage_exact",
+      "expected": "4,83%",
+      "region": [
+        0.747,
+        0.806,
+        0.826,
+        0.898
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "IPCA",
+      "field": "2025",
+      "kind": "percentage_exact",
+      "expected": "4,26%",
+      "region": [
+        0.826,
+        0.806,
+        0.905,
+        0.898
+      ]
+    },
+    {
+      "image": "abecip-prod-2026-08-p6-region0-scale3.png",
+      "section": "indicadores",
+      "row": "IPCA",
+      "field": "2026",
+      "kind": "percentage_exact",
+      "expected": "3,11%",
+      "region": [
+        0.905,
+        0.806,
+        0.979,
+        0.898
+      ]
+    }
+  ]
+}

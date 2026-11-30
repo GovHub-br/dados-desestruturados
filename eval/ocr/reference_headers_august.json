@@ -1,0 +1,101 @@
+{
+  "description": "Oito palavras impressas nos cabecalhos das tabelas de agosto; avaliacao complementar de acentos, sem alimentar o OCR. Referencia obtida pela leitura visual das imagens nativas, nao pela saida de um OCR.",
+  "checks": [
+    {
+      "image": "abecip-aug-native-000.png",
+      "section": "headers",
+      "kind": "label",
+      "expected": "EVOLUÇÃO",
+      "region": [
+        0,
+        0.0,
+        1,
+        0.020847810979847115
+      ]
+    },
+    {
+      "image": "abecip-aug-native-000.png",
+      "section": "headers",
+      "kind": "label",
+      "expected": "POUPANÇA",
+      "region": [
+        0,
+        0.0,
+        1,
+        0.020847810979847115
+      ]
+    },
+    {
+      "image": "abecip-aug-native-000.png",
+      "section": "headers",
+      "kind": "label",
+      "expected": "FINANCIAMENTOS",
+      "region": [
+        0,
+        0.2640722724113968,
+        1,
+        0.2953439888811675
+      ]
+    },
+    {
+      "image": "abecip-aug-native-000.png",
+      "section": "headers",
+      "kind": "label",
+      "expected": "NÚMERO",
+      "region": [
+        0,
+        0.2640722724113968,
+        1,
+        0.2953439888811675
+      ]
+    },
+    {
+      "image": "abecip-aug-native-001.png",
+      "section": "headers",
+      "kind": "label",
+      "expected": "Construção",
+      "region": [
+        0,
+        0,
+        1,
+        0.08461538461538462
+      ]
+    },
+    {
+      "image": "abecip-aug-native-002.png",
+      "section": "headers",
+      "kind": "label",
+      "expected": "Aquisição",
+      "region": [
+        0,
+        0,
+        1,
+        0.07942238267148015
+      ]
+    },
+    {
+      "image": "abecip-aug-native-003.png",
+      "section": "headers",
+      "kind": "label",
+      "expected": "Aquisição",
+      "region": [
+        0,
+        0,
+        1,
+        0.07482993197278912
+      ]
+    },
+    {
+      "image": "abecip-aug-native-003.png",
+      "section": "headers",
+      "kind": "label",
+      "expected": "Construção",
+      "region": [
+        0,
+        0,
+        1,
+        0.07482993197278912
+      ]
+    }
+  ]
+}

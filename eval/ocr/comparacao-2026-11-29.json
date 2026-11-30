@@ -1,0 +1,904 @@
+[
+  {
+    "engine": "rapid-v4",
+    "scale": 1,
+    "channel_order": "bgr",
+    "backend": "onnxruntime",
+    "counts": {
+      "number_total": 202,
+      "number_correct": 202,
+      "number_digits_preserved": 202,
+      "number_separator_only_mismatch": 0,
+      "dash_total": 6,
+      "dash_correct": 0,
+      "label_total": 5,
+      "label_correct": 5
+    },
+    "peak_process_rss_mib": 1311.5625,
+    "inference_seconds": 23.89943854197918,
+    "failures": [
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'BANCO DO BRASIL')",
+        "field": "volume_mensal_milhoes",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.24084778420038536,
+          0.5480769230769231,
+          0.3872832369942196,
+          0.6096153846153847
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'BANCO DO BRASIL')",
+        "field": "unidades_mensais",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.4046242774566474,
+          0.5480769230769231,
+          0.5472061657032755,
+          0.6096153846153847
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'SAFRA')",
+        "field": "volume_mensal_milhoes",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.24084778420038536,
+          0.6788461538461539,
+          0.3872832369942196,
+          0.7403846153846154
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'SAFRA')",
+        "field": "unidades_mensais",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.4046242774566474,
+          0.6788461538461539,
+          0.5472061657032755,
+          0.7403846153846154
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-003.png",
+        "section": "instituicoes",
+        "row": "('total', 'SAFRA')",
+        "field": "volume_mensal_milhoes",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.24319066147859922,
+          0.8316326530612245,
+          0.39105058365758755,
+          0.8860544217687075
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-003.png",
+        "section": "instituicoes",
+        "row": "('total', 'SAFRA')",
+        "field": "unidades_mensais",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.4085603112840467,
+          0.8316326530612245,
+          0.5525291828793775,
+          0.8860544217687075
+        ],
+        "observed": []
+      }
+    ],
+    "result_file": "rapid-v4-1x.json"
+  },
+  {
+    "engine": "rapid-v5-latin",
+    "scale": 1,
+    "channel_order": "bgr",
+    "backend": "onnxruntime",
+    "counts": {
+      "number_total": 202,
+      "number_correct": 202,
+      "number_digits_preserved": 202,
+      "number_separator_only_mismatch": 0,
+      "dash_total": 6,
+      "dash_correct": 0,
+      "label_total": 5,
+      "label_correct": 5
+    },
+    "peak_process_rss_mib": 1313.140625,
+    "inference_seconds": 22.252205833996413,
+    "failures": [
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'BANCO DO BRASIL')",
+        "field": "volume_mensal_milhoes",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.24084778420038536,
+          0.5480769230769231,
+          0.3872832369942196,
+          0.6096153846153847
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'BANCO DO BRASIL')",
+        "field": "unidades_mensais",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.4046242774566474,
+          0.5480769230769231,
+          0.5472061657032755,
+          0.6096153846153847
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'SAFRA')",
+        "field": "volume_mensal_milhoes",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.24084778420038536,
+          0.6788461538461539,
+          0.3872832369942196,
+          0.7403846153846154
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'SAFRA')",
+        "field": "unidades_mensais",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.4046242774566474,
+          0.6788461538461539,
+          0.5472061657032755,
+          0.7403846153846154
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-003.png",
+        "section": "instituicoes",
+        "row": "('total', 'SAFRA')",
+        "field": "volume_mensal_milhoes",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.24319066147859922,
+          0.8316326530612245,
+          0.39105058365758755,
+          0.8860544217687075
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-003.png",
+        "section": "instituicoes",
+        "row": "('total', 'SAFRA')",
+        "field": "unidades_mensais",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.4085603112840467,
+          0.8316326530612245,
+          0.5525291828793775,
+          0.8860544217687075
+        ],
+        "observed": []
+      }
+    ],
+    "result_file": "rapid-v5-latin-1x.json"
+  },
+  {
+    "engine": "apple",
+    "scale": 1,
+    "channel_order": "bgr",
+    "backend": "vision",
+    "counts": {
+      "number_total": 202,
+      "number_correct": 197,
+      "number_digits_preserved": 200,
+      "number_separator_only_mismatch": 3,
+      "dash_total": 6,
+      "dash_correct": 0,
+      "label_total": 5,
+      "label_correct": 5
+    },
+    "peak_process_rss_mib": 343.65625,
+    "inference_seconds": 4.088171497976873,
+    "failures": [
+      {
+        "image": "abecip-aug-native-000.png",
+        "section": "financiamentos_mensais",
+        "row": "Mai",
+        "field": "volume_financiado_milhoes",
+        "kind": "number",
+        "expected": "17300",
+        "region": [
+          0.6762728146013448,
+          0.39589993050729677,
+          0.7425552353506244,
+          0.4070187630298819
+        ],
+        "observed": [
+          "17,300"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-000.png",
+        "section": "historico_anual",
+        "row": "2012",
+        "field": "volume_financiado_milhoes",
+        "kind": "number",
+        "expected": "82.760,69",
+        "region": [
+          0.2689721421709894,
+          0.621264767199444,
+          0.3515850144092219,
+          0.6323835997220292
+        ],
+        "observed": [
+          "82.760.69"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-000.png",
+        "section": "historico_anual",
+        "row": "2022",
+        "field": "volume_financiado_milhoes",
+        "kind": "number",
+        "expected": "179.164,83",
+        "region": [
+          0.2689721421709894,
+          0.7671994440583739,
+          0.3515850144092219,
+          0.778318276580959
+        ],
+        "observed": [
+          "179.164.83"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-000.png",
+        "section": "saldos",
+        "row": "Mar",
+        "field": "saldo_milhoes",
+        "kind": "number",
+        "expected": "748614",
+        "region": [
+          0.4793467819404419,
+          0.09631688672689367,
+          0.5456292026897214,
+          0.1074357192494788
+        ],
+        "observed": [
+          "148.614"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'BANCO DO BRASIL')",
+        "field": "volume_mensal_milhoes",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.24084778420038536,
+          0.5480769230769231,
+          0.3872832369942196,
+          0.6096153846153847
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'BANCO DO BRASIL')",
+        "field": "unidades_mensais",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.4046242774566474,
+          0.5480769230769231,
+          0.5472061657032755,
+          0.6096153846153847
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'BANRISUL')",
+        "field": "unidades_mensais",
+        "kind": "number",
+        "expected": "2",
+        "region": [
+          0.4046242774566474,
+          0.6134615384615385,
+          0.5472061657032755,
+          0.675
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'SAFRA')",
+        "field": "volume_mensal_milhoes",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.24084778420038536,
+          0.6788461538461539,
+          0.3872832369942196,
+          0.7403846153846154
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'SAFRA')",
+        "field": "unidades_mensais",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.4046242774566474,
+          0.6788461538461539,
+          0.5472061657032755,
+          0.7403846153846154
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-003.png",
+        "section": "instituicoes",
+        "row": "('total', 'SAFRA')",
+        "field": "volume_mensal_milhoes",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.24319066147859922,
+          0.8316326530612245,
+          0.39105058365758755,
+          0.8860544217687075
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-003.png",
+        "section": "instituicoes",
+        "row": "('total', 'SAFRA')",
+        "field": "unidades_mensais",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.4085603112840467,
+          0.8316326530612245,
+          0.5525291828793775,
+          0.8860544217687075
+        ],
+        "observed": []
+      }
+    ],
+    "result_file": "apple-1x.json"
+  },
+  {
+    "engine": "rapid-v4",
+    "scale": 1,
+    "channel_order": "rgb",
+    "backend": "onnxruntime",
+    "counts": {
+      "number_total": 202,
+      "number_correct": 194,
+      "number_digits_preserved": 202,
+      "number_separator_only_mismatch": 8,
+      "dash_total": 6,
+      "dash_correct": 0,
+      "label_total": 5,
+      "label_correct": 2
+    },
+    "peak_process_rss_mib": 1076.171875,
+    "inference_seconds": 17.72626566598774,
+    "failures": [
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'BRADESCO')",
+        "field": "volume_mensal_milhoes",
+        "kind": "number",
+        "expected": "736,9",
+        "region": [
+          0.24084778420038536,
+          0.2865384615384615,
+          0.3872832369942196,
+          0.34807692307692306
+        ],
+        "observed": [
+          "736.9"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'BRB')",
+        "field": "volume_mensal_milhoes",
+        "kind": "number",
+        "expected": "1,5",
+        "region": [
+          0.24084778420038536,
+          0.4826923076923077,
+          0.3872832369942196,
+          0.5442307692307692
+        ],
+        "observed": [
+          "1.5"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'BANCO DO BRASIL')",
+        "field": "volume_mensal_milhoes",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.24084778420038536,
+          0.5480769230769231,
+          0.3872832369942196,
+          0.6096153846153847
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'BANCO DO BRASIL')",
+        "field": "unidades_mensais",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.4046242774566474,
+          0.5480769230769231,
+          0.5472061657032755,
+          0.6096153846153847
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'BANRISUL')",
+        "field": "volume_acumulado_ano_milhoes",
+        "kind": "number",
+        "expected": "77,9",
+        "region": [
+          0.674373795761079,
+          0.6134615384615385,
+          0.8458574181117534,
+          0.675
+        ],
+        "observed": [
+          "77.9"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'SAFRA')",
+        "field": "volume_mensal_milhoes",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.24084778420038536,
+          0.6788461538461539,
+          0.3872832369942196,
+          0.7403846153846154
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'SAFRA')",
+        "field": "unidades_mensais",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.4046242774566474,
+          0.6788461538461539,
+          0.5472061657032755,
+          0.7403846153846154
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'SAFRA')",
+        "field": "volume_acumulado_ano_milhoes",
+        "kind": "number",
+        "expected": "43,0",
+        "region": [
+          0.674373795761079,
+          0.6788461538461539,
+          0.8458574181117534,
+          0.7403846153846154
+        ],
+        "observed": [
+          "43.0"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'POUPEX')",
+        "field": "volume_acumulado_ano_milhoes",
+        "kind": "number",
+        "expected": "7,4",
+        "region": [
+          0.674373795761079,
+          0.8096153846153846,
+          0.8458574181117534,
+          0.8711538461538462
+        ],
+        "observed": [
+          "7.4"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-002.png",
+        "section": "instituicoes",
+        "row": "('aquisicao', 'BRB')",
+        "field": "volume_mensal_milhoes",
+        "kind": "number",
+        "expected": "31,4",
+        "region": [
+          0.24319066147859922,
+          0.45306859205776173,
+          0.39105058365758755,
+          0.5108303249097473
+        ],
+        "observed": [
+          "31.4"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-003.png",
+        "section": "instituicoes",
+        "row": "('total', 'BRB')",
+        "field": "volume_mensal_milhoes",
+        "kind": "number",
+        "expected": "32,9",
+        "region": [
+          0.24319066147859922,
+          0.4268707482993197,
+          0.39105058365758755,
+          0.4812925170068027
+        ],
+        "observed": [
+          "32.9"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-003.png",
+        "section": "instituicoes",
+        "row": "('total', 'SAFRA')",
+        "field": "volume_mensal_milhoes",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.24319066147859922,
+          0.8316326530612245,
+          0.39105058365758755,
+          0.8860544217687075
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-003.png",
+        "section": "instituicoes",
+        "row": "('total', 'SAFRA')",
+        "field": "unidades_mensais",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.4085603112840467,
+          0.8316326530612245,
+          0.5525291828793775,
+          0.8860544217687075
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-003.png",
+        "section": "instituicoes",
+        "row": "('total', 'POUPEX')",
+        "field": "volume_mensal_milhoes",
+        "kind": "number",
+        "expected": "7,8",
+        "region": [
+          0.24319066147859922,
+          0.8894557823129252,
+          0.39105058365758755,
+          0.9438775510204082
+        ],
+        "observed": [
+          "7.8"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "labels",
+        "kind": "label",
+        "expected": "AGO/2026",
+        "region": [
+          0.2697495183044316,
+          0.08461538461538462,
+          0.5394990366088632,
+          0.15384615384615385
+        ],
+        "observed": [
+          "Posicao: AG0/2026"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-002.png",
+        "section": "labels",
+        "kind": "label",
+        "expected": "AGO/2026",
+        "region": [
+          0.2723735408560311,
+          0.07942238267148015,
+          0.5447470817120622,
+          0.1444043321299639
+        ],
+        "observed": [
+          "Posicao: AG0/2026"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-003.png",
+        "section": "labels",
+        "kind": "label",
+        "expected": "AGO/2026",
+        "region": [
+          0.2723735408560311,
+          0.07482993197278912,
+          0.5447470817120622,
+          0.1360544217687075
+        ],
+        "observed": [
+          "Posicao: AG0/2026"
+        ]
+      }
+    ],
+    "result_file": "rapid-v4-rendered.json"
+  },
+  {
+    "engine": "rapid-v5-latin",
+    "scale": 1,
+    "channel_order": "rgb",
+    "backend": "onnxruntime",
+    "counts": {
+      "number_total": 202,
+      "number_correct": 202,
+      "number_digits_preserved": 202,
+      "number_separator_only_mismatch": 0,
+      "dash_total": 6,
+      "dash_correct": 0,
+      "label_total": 5,
+      "label_correct": 5
+    },
+    "peak_process_rss_mib": 1072.5625,
+    "inference_seconds": 16.573077292036032,
+    "failures": [
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'BANCO DO BRASIL')",
+        "field": "volume_mensal_milhoes",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.24084778420038536,
+          0.5480769230769231,
+          0.3872832369942196,
+          0.6096153846153847
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'BANCO DO BRASIL')",
+        "field": "unidades_mensais",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.4046242774566474,
+          0.5480769230769231,
+          0.5472061657032755,
+          0.6096153846153847
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'SAFRA')",
+        "field": "volume_mensal_milhoes",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.24084778420038536,
+          0.6788461538461539,
+          0.3872832369942196,
+          0.7403846153846154
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'SAFRA')",
+        "field": "unidades_mensais",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.4046242774566474,
+          0.6788461538461539,
+          0.5472061657032755,
+          0.7403846153846154
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-003.png",
+        "section": "instituicoes",
+        "row": "('total', 'SAFRA')",
+        "field": "volume_mensal_milhoes",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.24319066147859922,
+          0.8316326530612245,
+          0.39105058365758755,
+          0.8860544217687075
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-003.png",
+        "section": "instituicoes",
+        "row": "('total', 'SAFRA')",
+        "field": "unidades_mensais",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.4085603112840467,
+          0.8316326530612245,
+          0.5525291828793775,
+          0.8860544217687075
+        ],
+        "observed": []
+      }
+    ],
+    "result_file": "rapid-v5-latin-rendered.json"
+  },
+  {
+    "engine": "apple",
+    "scale": 1,
+    "channel_order": "bgr",
+    "backend": "vision",
+    "counts": {
+      "number_total": 202,
+      "number_correct": 201,
+      "number_digits_preserved": 201,
+      "number_separator_only_mismatch": 0,
+      "dash_total": 6,
+      "dash_correct": 3,
+      "label_total": 5,
+      "label_correct": 5
+    },
+    "peak_process_rss_mib": 315.828125,
+    "inference_seconds": 3.2549791269993875,
+    "failures": [
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'BANCO DO BRASIL')",
+        "field": "volume_mensal_milhoes",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.24084778420038536,
+          0.5480769230769231,
+          0.3872832369942196,
+          0.6096153846153847
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'BANCO DO BRASIL')",
+        "field": "unidades_mensais",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.4046242774566474,
+          0.5480769230769231,
+          0.5472061657032755,
+          0.6096153846153847
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'SAFRA')",
+        "field": "volume_mensal_milhoes",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.24084778420038536,
+          0.6788461538461539,
+          0.3872832369942196,
+          0.7403846153846154
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'BANPARA')",
+        "field": "unidades_acumuladas_ano",
+        "kind": "number",
+        "expected": "5",
+        "region": [
+          0.8516377649325626,
+          0.875,
+          0.9903660886319846,
+          0.9365384615384615
+        ],
+        "observed": [
+          "15"
+        ]
+      }
+    ],
+    "result_file": "apple-rendered.json"
+  }
+]

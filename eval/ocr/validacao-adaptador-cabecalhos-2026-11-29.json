@@ -1,0 +1,18 @@
+[
+  {
+    "engine": "project-v5-latin",
+    "scale": 1,
+    "channel_order": "rgb",
+    "backend": "onnxruntime",
+    "versions": {},
+    "memory_limit_mib": null,
+    "counts": {
+      "label_total": 8,
+      "label_correct": 8
+    },
+    "peak_process_rss_mib": 1182.546875,
+    "inference_seconds": 8.173502126010135,
+    "failures": [],
+    "result_file": "project-v5-latin-adapter.json"
+  }
+]

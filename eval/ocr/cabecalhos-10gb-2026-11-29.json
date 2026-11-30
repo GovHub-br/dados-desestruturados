@@ -1,0 +1,339 @@
+[
+  {
+    "engine": "rapid-v4",
+    "scale": 1,
+    "channel_order": "rgb",
+    "backend": "torch",
+    "versions": {
+      "rapidocr": "3.8.1",
+      "onnxruntime": "1.32.0",
+      "ocrmac": "1.0.1",
+      "pillow": "13.0.0",
+      "torch": "2.12.0"
+    },
+    "memory_limit_mib": 10240,
+    "counts": {
+      "label_total": 8,
+      "label_correct": 1
+    },
+    "peak_process_rss_mib": 2369.046875,
+    "inference_seconds": 99.63667712503229,
+    "failures": [
+      {
+        "image": "abecip-aug-native-000.png",
+        "section": "headers",
+        "kind": "label",
+        "expected": "EVOLUÇÃO",
+        "region": [
+          0,
+          0.0,
+          1,
+          0.020847810979847115
+        ],
+        "observed": [
+          "1 -SBPE: EVOLUCAO DO SALDO DAS CONTAS DE POUPANCA",
+          "Valores em R$ Milhoes"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-000.png",
+        "section": "headers",
+        "kind": "label",
+        "expected": "POUPANÇA",
+        "region": [
+          0,
+          0.0,
+          1,
+          0.020847810979847115
+        ],
+        "observed": [
+          "1 -SBPE: EVOLUCAO DO SALDO DAS CONTAS DE POUPANCA",
+          "Valores em R$ Milhoes"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-000.png",
+        "section": "headers",
+        "kind": "label",
+        "expected": "NÚMERO",
+        "region": [
+          0,
+          0.2640722724113968,
+          1,
+          0.2953439888811675
+        ],
+        "observed": [
+          "2 -SBPE: FINANCIAMENTOS IMOBILIARIOS-NUMERO DE UNIDADES EVALORES CONTRATADOS"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "headers",
+        "kind": "label",
+        "expected": "Construção",
+        "region": [
+          0,
+          0,
+          1,
+          0.08461538461538462
+        ],
+        "observed": [
+          "4 - Construcao"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-002.png",
+        "section": "headers",
+        "kind": "label",
+        "expected": "Aquisição",
+        "region": [
+          0,
+          0,
+          1,
+          0.07942238267148015
+        ],
+        "observed": [
+          "5 - Aquisicao"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-003.png",
+        "section": "headers",
+        "kind": "label",
+        "expected": "Aquisição",
+        "region": [
+          0,
+          0,
+          1,
+          0.07482993197278912
+        ],
+        "observed": [
+          "6 - Aquisicao e Construcao"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-003.png",
+        "section": "headers",
+        "kind": "label",
+        "expected": "Construção",
+        "region": [
+          0,
+          0,
+          1,
+          0.07482993197278912
+        ],
+        "observed": [
+          "6 - Aquisicao e Construcao"
+        ]
+      }
+    ],
+    "result_file": "rapid-v4-torch-10g-rendered.json"
+  },
+  {
+    "engine": "rapid-v5-latin",
+    "scale": 1,
+    "channel_order": "rgb",
+    "backend": "onnxruntime",
+    "versions": {
+      "rapidocr": "3.8.1",
+      "onnxruntime": "1.32.0",
+      "ocrmac": "1.0.1",
+      "pillow": "13.0.0",
+      "torch": "2.12.0",
+      "pypdfium2": "5.15.2"
+    },
+    "memory_limit_mib": 10240,
+    "counts": {
+      "label_total": 8,
+      "label_correct": 8
+    },
+    "peak_process_rss_mib": 1070.015625,
+    "inference_seconds": 17.199862417008262,
+    "failures": [],
+    "result_file": "rapid-v5-latin-10g-rendered.json"
+  },
+  {
+    "engine": "rapid-v5-server",
+    "scale": 1,
+    "channel_order": "rgb",
+    "backend": "onnxruntime",
+    "versions": {
+      "rapidocr": "3.8.1",
+      "onnxruntime": "1.32.0",
+      "ocrmac": "1.0.1",
+      "pillow": "13.0.0",
+      "torch": "2.12.0",
+      "pypdfium2": "5.15.2"
+    },
+    "memory_limit_mib": 10240,
+    "counts": {
+      "label_total": 8,
+      "label_correct": 1
+    },
+    "peak_process_rss_mib": 3944.921875,
+    "inference_seconds": 103.84631733401329,
+    "failures": [
+      {
+        "image": "abecip-aug-native-000.png",
+        "section": "headers",
+        "kind": "label",
+        "expected": "EVOLUÇÃO",
+        "region": [
+          0,
+          0.0,
+          1,
+          0.020847810979847115
+        ],
+        "observed": [
+          "1 - SBPE: EvoLUçO",
+          "DO",
+          "SALDO",
+          "DAS",
+          "CONTAS",
+          "DEPOUPANCA",
+          "Valores em R$ Milhoes"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-000.png",
+        "section": "headers",
+        "kind": "label",
+        "expected": "POUPANÇA",
+        "region": [
+          0,
+          0.0,
+          1,
+          0.020847810979847115
+        ],
+        "observed": [
+          "1 - SBPE: EvoLUçO",
+          "DO",
+          "SALDO",
+          "DAS",
+          "CONTAS",
+          "DEPOUPANCA",
+          "Valores em R$ Milhoes"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-000.png",
+        "section": "headers",
+        "kind": "label",
+        "expected": "NÚMERO",
+        "region": [
+          0,
+          0.2640722724113968,
+          1,
+          0.2953439888811675
+        ],
+        "observed": [
+          "2 - SBPE: FINANCIAMENTOS IMOBILIÁRIOS - NúMERO DE UNIDADES E VALORES CONTRATADOS"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "headers",
+        "kind": "label",
+        "expected": "Construção",
+        "region": [
+          0,
+          0,
+          1,
+          0.08461538461538462
+        ],
+        "observed": [
+          "4 - Construgao"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-002.png",
+        "section": "headers",
+        "kind": "label",
+        "expected": "Aquisição",
+        "region": [
+          0,
+          0,
+          1,
+          0.07942238267148015
+        ],
+        "observed": [
+          "5 -Aquisigao"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-003.png",
+        "section": "headers",
+        "kind": "label",
+        "expected": "Aquisição",
+        "region": [
+          0,
+          0,
+          1,
+          0.07482993197278912
+        ],
+        "observed": [
+          "6 -Aquisigao e Construgao"
+        ]
+      },
+      {
+        "image": "abecip-aug-native-003.png",
+        "section": "headers",
+        "kind": "label",
+        "expected": "Construção",
+        "region": [
+          0,
+          0,
+          1,
+          0.07482993197278912
+        ],
+        "observed": [
+          "6 -Aquisigao e Construgao"
+        ]
+      }
+    ],
+    "result_file": "rapid-v5-server-10g-rendered.json"
+  },
+  {
+    "engine": "rapid-v5-server-latin",
+    "scale": 1,
+    "channel_order": "rgb",
+    "backend": "onnxruntime",
+    "versions": {
+      "rapidocr": "3.8.1",
+      "onnxruntime": "1.32.0",
+      "ocrmac": "1.0.1",
+      "pillow": "13.0.0",
+      "torch": "2.12.0",
+      "pypdfium2": "5.15.2"
+    },
+    "memory_limit_mib": 10240,
+    "counts": {
+      "label_total": 8,
+      "label_correct": 8
+    },
+    "peak_process_rss_mib": 4205.234375,
+    "inference_seconds": 27.386486039991723,
+    "failures": [],
+    "result_file": "rapid-v5-server-latin-10g-rendered.json"
+  },
+  {
+    "engine": "rapid-v6-medium",
+    "scale": 1,
+    "channel_order": "rgb",
+    "backend": "onnxruntime",
+    "versions": {
+      "rapidocr": "3.10.0",
+      "onnxruntime": "1.32.0",
+      "pillow": "13.0.0"
+    },
+    "memory_limit_mib": 10240,
+    "counts": {
+      "label_total": 8,
+      "label_correct": 8
+    },
+    "peak_process_rss_mib": 2227.5625,
+    "inference_seconds": 108.46483133400034,
+    "failures": [],
+    "result_file": "rapid-v6-medium-10g-rendered.json"
+  }
+]

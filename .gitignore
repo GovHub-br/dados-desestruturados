@@ -32,3 +32,6 @@ eval/relatorios/
 
 # Extrações locais da comparação do Docling (grandes; reproduzíveis pelos scripts)
 eval/docling/extracoes/
+
+# Imagens, PDFs e saidas completas dos experimentos locais de OCR.
+eval/ocr/artefatos/
