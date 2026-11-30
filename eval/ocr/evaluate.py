@@ -71,7 +71,12 @@ def evaluate(result, reference, manifests):
             x0, y0, x1, y1 = token["bbox"]
             if left <= (x0 + x1) / 2 <= right and top <= (y0 + y1) / 2 <= bottom:
                 candidates.append(token["text"])
-        if check["kind"] == "label":
+        if check["kind"] in {"month_exact", "percentage_exact"}:
+            ok = any(
+                re.sub(r"\s+", "", check["expected"]) == re.sub(r"\s+", "", text)
+                for text in candidates
+            )
+        elif check["kind"] == "label":
             ok = any(
                 check["expected"] == text.strip()
                 if check["expected"] == "Jul"

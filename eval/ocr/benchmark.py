@@ -93,6 +93,9 @@ def main() -> None:
             "Det.ocr_version": OCRVersion.PPOCRV4,
             "Cls.ocr_version": OCRVersion.PPOCRV4,
             "Rec.ocr_version": OCRVersion.PPOCRV4,
+            "Det.model_type": ModelType.MOBILE,
+            "Cls.model_type": ModelType.MOBILE,
+            "Rec.model_type": ModelType.MOBILE,
             "Rec.lang_type": LangRec.CH,
         }
         if args.engine in {"rapid-v5-latin", "rapid-v5-server-latin"}:

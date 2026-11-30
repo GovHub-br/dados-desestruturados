@@ -21,11 +21,12 @@ def main():
     parser.add_argument("pdf", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--scale", type=float, default=3)
+    parser.add_argument("--page", type=int, action="append", help="1-based page, repeatable; default: 7 and 8")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     document = pdfium.PdfDocument(args.pdf)
     manifest = []
-    for page_number in (7, 8):
+    for page_number in args.page or (7, 8):
         page = document[page_number - 1]
         width, height = page.get_size()
         mask = Image.new("1", (round(width), round(height)))
