@@ -43,6 +43,27 @@ os campos necessários, por exemplo:
 }
 ```
 
+## Valores comuns em `linhas_de_tabelas`
+
+Quando uma coleção reúne várias tabelas, `valores_fixos` no nível da coleção
+se aplica a todas as linhas de todas as `fontes`. O resolvedor combina esses
+valores em memória, sem modificar a assinatura recebida e sem inferir valores.
+
+Para campos nomeados, a ordem de aplicação é:
+
+1. Campos lidos da linha da tabela.
+2. `valores_fixos` da coleção.
+3. `valores_fixos` da fonte.
+4. `valores_por_segmento` da fonte.
+5. `valores_por_segmento` do segmento selecionado.
+
+O valor aplicado depois prevalece apenas no campo em conflito. Os demais
+campos são preservados, inclusive em objetos aninhados. Tanto caminhos com
+pontos (`contexto.rotulo`) quanto objetos (`{"contexto": {"rotulo": "..."}}`)
+são aceitos. Assinaturas que declaram os valores em cada fonte continuam
+funcionando sem precisar migrar para valores comuns. O formato estrutural,
+sem campos nomeados, mantém somente as linhas e colunas selecionadas.
+
 ## `linhas_de_tabela`
 
 O formato semântico é apropriado quando a assinatura precisa ligar colunas a
