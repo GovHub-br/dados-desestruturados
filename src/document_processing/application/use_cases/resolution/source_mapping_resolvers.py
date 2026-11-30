@@ -344,7 +344,8 @@ class SourceMappingResolversMixin:
         Alguns PDFs particionam a mesma coleção lógica em tabelas físicas
         distintas (por exemplo, uma por modalidade). O layout conserva a
         responsabilidade de declarar cada fonte, seus intervalos e valores
-        fixos; o resolvedor apenas preserva a ordem dessas fontes.
+        fixos. Valores comuns da colecao sao herdados por cada fonte; valores
+        da fonte e depois do segmento prevalecem, sem alterar a assinatura.
         """
         sources = mapping_entry.get("fontes", [])
         if not isinstance(sources, list) or not sources:
@@ -355,7 +356,16 @@ class SourceMappingResolversMixin:
         for source in sources:
             if not isinstance(source, dict):
                 raise ValueError("Fonte de linhas_de_tabelas invalida")
-            rows, evidence = self._resolve_table_rows_mapping(extraction_root, source)
+            fixed_values: dict[str, Any] = {}
+            for values in (
+                mapping_entry.get("valores_fixos", {}),
+                source.get("valores_fixos", {}),
+                source.get("valores_por_segmento", {}),
+            ):
+                if isinstance(values, dict):
+                    self._merge_nested_values(fixed_values, values)
+            effective_source = {**source, "valores_fixos": fixed_values}
+            rows, evidence = self._resolve_table_rows_mapping(extraction_root, effective_source)
             result.extend(rows)
             evidence_sources.append(evidence)
 
