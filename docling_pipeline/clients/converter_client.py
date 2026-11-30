@@ -12,10 +12,15 @@ from docling.datamodel.pipeline_options import (
 from docling.document_converter import DocumentConverter, PdfFormatOption
 
 from ..config import RuntimeConfig
+from ..ocr import build_ocr_options
 
 
 def build_standard_converter(config: RuntimeConfig) -> DocumentConverter:
     pipeline_options = PdfPipelineOptions()
+    if config.do_ocr:
+        ocr_options = build_ocr_options(config.ocr_profile)
+        if ocr_options is not None:
+            pipeline_options.ocr_options = ocr_options
     pipeline_options.do_table_structure = True
     if config.table_structure_kind == "tableformer_v2":
         pipeline_options.table_structure_options = TableStructureV2Options(

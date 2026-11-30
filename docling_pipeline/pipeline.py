@@ -65,7 +65,7 @@ def run_pipeline(config: RuntimeConfig, diagnostics: Diagnostics | None = None) 
         diagnostics.log(
             "pipeline start: "
             f"input={config.input_path} chart_extraction={config.do_chart_extraction} "
-            f"ocr={config.do_ocr} llm_text={config.enable_llm_text_extraction}"
+            f"ocr={config.do_ocr} ocr_profile={config.ocr_profile} llm_text={config.enable_llm_text_extraction}"
         )
         diagnostics.log("standard converter: building")
     standard_converter = build_standard_converter(config)

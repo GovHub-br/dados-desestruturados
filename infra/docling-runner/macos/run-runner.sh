@@ -21,4 +21,14 @@ export PYTHONPATH="$RUNNER_HOME/repo"
 export PYTHONUNBUFFERED=1
 
 cd "$RUNNER_HOME/repo"
+if [ "${1:-}" = "--validate" ]; then
+  "$RUNNER_HOME/venv/bin/python" -m docling_pipeline --help >/dev/null
+  "$RUNNER_HOME/venv/bin/python" -c 'import docling_runtime.server'
+fi
+# Load/download only OCR before exposing /healthz. A healthy HTTP server alone
+# does not prove that the selected recognition checkpoint can be loaded.
+"$RUNNER_HOME/venv/bin/python" -m docling_pipeline.prepare_ocr
+if [ "${1:-}" = "--validate" ]; then
+  exit 0
+fi
 exec "$RUNNER_HOME/venv/bin/python" -m docling_runtime.server

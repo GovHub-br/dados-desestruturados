@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
+from .ocr import DEFAULT_OCR_PROFILE, OCR_PROFILES, selected_ocr_profile
+
 
 def load_dotenv(path: Path = Path(".env")) -> None:
     if not path.exists():
@@ -39,6 +41,7 @@ class RuntimeConfig:
     max_tokens: int = 4096
     artifacts_path: Optional[str] = None
     do_ocr: bool = True
+    ocr_profile: str = DEFAULT_OCR_PROFILE
     do_chart_extraction: bool = False
     enable_llm_text_extraction: bool = False
     llm_api_url: Optional[str] = None
@@ -121,6 +124,7 @@ def parse_args() -> RuntimeConfig:
     parser.add_argument("--max-tokens", type=int, default=int(os.getenv("DOCLING_REMOTE_MAX_TOKENS", "4096")))
     parser.add_argument("--artifacts-path", default=os.getenv("DOCLING_ARTIFACTS_PATH"))
     parser.add_argument("--do-ocr", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--ocr-profile", choices=OCR_PROFILES, default=selected_ocr_profile())
     parser.add_argument(
         "--do-chart-extraction",
         action=argparse.BooleanOptionalAction,
@@ -207,6 +211,7 @@ def parse_args() -> RuntimeConfig:
         max_tokens=args.max_tokens,
         artifacts_path=args.artifacts_path,
         do_ocr=args.do_ocr,
+        ocr_profile=args.ocr_profile,
         do_chart_extraction=args.do_chart_extraction,
         enable_llm_text_extraction=args.enable_llm_text_extraction,
         llm_api_url=args.llm_api_url,

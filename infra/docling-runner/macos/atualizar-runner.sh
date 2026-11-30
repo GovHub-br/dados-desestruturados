@@ -29,6 +29,9 @@ LOCK="$RUNNER_HOME/.atualizacao.lock"
 HISTORICO="$RUNNER_HOME/atualizacoes.log"
 # Ultimo commit revertido: nao e tentado de novo a cada execucao agendada.
 COMMIT_COM_FALHA="$RUNNER_HOME/.commit-com-falha"
+# Only remove ONNX on rollback/main when this updater introduced it. pip
+# install -r does not uninstall extras, which would change Auto OCR on main.
+ONNX_ADICIONADO="$RUNNER_HOME/.onnxruntime-adicionado-pelo-runner"
 # Os colchetes impedem que o padrao case com o proprio pgrep/pkill.
 PROC_SERVIDOR='[-]m docling_runtime[.]server'
 PROC_EXTRACAO='[-]m docling_pipeline'
@@ -60,16 +63,31 @@ registrar() {
 }
 
 instalar_dependencias() {
+  local requer_onnx=nao
+  if grep -Eq '^onnxruntime([=<>!~[:space:]]|$)' "$REPO/requirements.txt"; then
+    requer_onnx=sim
+    if ! "$VENV/bin/python" -m pip show onnxruntime >/dev/null 2>&1; then
+      touch "$ONNX_ADICIONADO" || return 1
+    fi
+  fi
   log "Instalando dependencias e patches de GPU..."
-  "$VENV/bin/python" -m pip install --quiet -r "$REPO/requirements.txt" \
-    && "$VENV/bin/python" "$REPO/$PATCHES" \
-    && "$VENV/bin/python" -m pip check
+  "$VENV/bin/python" -m pip install --quiet -r "$REPO/requirements.txt" || return 1
+  if [ "$requer_onnx" = nao ] && [ -f "$ONNX_ADICIONADO" ]; then
+    "$VENV/bin/python" -m pip uninstall --quiet --yes onnxruntime || return 1
+    rm -f "$ONNX_ADICIONADO"
+  fi
+  "$VENV/bin/python" "$REPO/$PATCHES" && "$VENV/bin/python" -m pip check
 }
 
 # Reproduz o ambiente do launchd (sem o PATH do usuario, python3 do venv) e
 # carrega a mesma cadeia de imports de um job real.
 validar() {
-  local ambiente=(env -i "HOME=$HOME" "PATH=$VENV/bin:/usr/bin:/bin" "PYTHONPATH=$REPO")
+  local ambiente=(env -i "HOME=$HOME" "RUNNER_HOME=$RUNNER_HOME" "PATH=$VENV/bin:/usr/bin:/bin" "PYTHONPATH=$REPO")
+  if [ -f "$REPO/docling_pipeline/ocr.py" ]; then
+    "${ambiente[@]}" /bin/bash "$REPO/infra/docling-runner/macos/run-runner.sh" --validate
+    return $?
+  fi
+  # Compatibility when switching back to main before the OCR change.
   (cd "$REPO" \
     && "${ambiente[@]}" python3 -m docling_pipeline --help >/dev/null \
     && "${ambiente[@]}" python3 -c 'import docling_runtime.server')

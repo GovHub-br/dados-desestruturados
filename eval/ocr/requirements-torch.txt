@@ -1,0 +1,3 @@
+# Optional production-style reference. Exceeded the 2 GiB cap locally.
+-r requirements.txt
+torch==2.12.0

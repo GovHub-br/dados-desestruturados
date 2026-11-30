@@ -1,0 +1,115 @@
+[
+  {
+    "engine": "project-v5-latin",
+    "scale": 1,
+    "channel_order": "rgb",
+    "backend": "onnxruntime",
+    "versions": {},
+    "memory_limit_mib": null,
+    "counts": {
+      "number_total": 202,
+      "number_correct": 202,
+      "number_digits_preserved": 202,
+      "number_separator_only_mismatch": 0,
+      "dash_total": 6,
+      "dash_correct": 0,
+      "label_total": 5,
+      "label_correct": 5
+    },
+    "peak_process_rss_mib": 1182.546875,
+    "inference_seconds": 8.173502126010135,
+    "failures": [
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'BANCO DO BRASIL')",
+        "field": "volume_mensal_milhoes",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.24084778420038536,
+          0.5480769230769231,
+          0.3872832369942196,
+          0.6096153846153847
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'BANCO DO BRASIL')",
+        "field": "unidades_mensais",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.4046242774566474,
+          0.5480769230769231,
+          0.5472061657032755,
+          0.6096153846153847
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'SAFRA')",
+        "field": "volume_mensal_milhoes",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.24084778420038536,
+          0.6788461538461539,
+          0.3872832369942196,
+          0.7403846153846154
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-001.png",
+        "section": "instituicoes",
+        "row": "('construcao', 'SAFRA')",
+        "field": "unidades_mensais",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.4046242774566474,
+          0.6788461538461539,
+          0.5472061657032755,
+          0.7403846153846154
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-003.png",
+        "section": "instituicoes",
+        "row": "('total', 'SAFRA')",
+        "field": "volume_mensal_milhoes",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.24319066147859922,
+          0.8316326530612245,
+          0.39105058365758755,
+          0.8860544217687075
+        ],
+        "observed": []
+      },
+      {
+        "image": "abecip-aug-native-003.png",
+        "section": "instituicoes",
+        "row": "('total', 'SAFRA')",
+        "field": "unidades_mensais",
+        "kind": "dash",
+        "expected": "-",
+        "region": [
+          0.4085603112840467,
+          0.8316326530612245,
+          0.5525291828793775,
+          0.8860544217687075
+        ],
+        "observed": []
+      }
+    ],
+    "result_file": "project-v5-latin-adapter.json"
+  }
+]
