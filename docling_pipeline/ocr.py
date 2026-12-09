@@ -77,6 +77,8 @@ def build_ocr_options(profile: str):
 
     return RapidOcrOptions(
         backend="onnxruntime" if profile == DEFAULT_OCR_PROFILE else "torch",
+        # The 180-degree classifier flips short upright crops: "Jul" is read as "inc".
+        use_cls=False,
         rapidocr_params=rapidocr_params(profile),
     )
 
