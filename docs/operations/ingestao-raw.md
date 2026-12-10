@@ -69,7 +69,10 @@ aceitos. Quando o mês publicado não contém ano, usa-se o ano da competência 
 manifesto. A transformação preserva os valores resolvidos e não corrige unidades
 ou números durante a carga. Dados opcionais ausentes, como recursos livres,
 geram `[]`. As coleções auxiliares `observacoes_publicadas*` não criam arquivos
-adicionais: a exportação mantém as seis tabelas existentes no destino.
+adicionais: a exportação mantém as seis tabelas existentes no destino. O nome da
+instituição financeira sai sem acento (`ITAU UNIBANCO`, `BANPARA`), como nos meses
+antigos, para o mesmo banco ter sempre a mesma grafia; o schema resolvido continua
+fiel ao PDF e a remoção acontece só ao gravar a raw.
 
 Construtoras: cada linha representa uma observação de lançamento ou venda e
 contém empresa, indicador, unidade, tipo, operação, período observado, papel e

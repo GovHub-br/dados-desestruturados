@@ -2019,9 +2019,10 @@ Decisao do usuario: o dado bruto deve ser fiel ao PDF, entao as tres series mens
   depois nos 12 resultados finais: 0 linhas TOTAL na saida por instituicao (como decidido) e `recursos_livres` com 0 linhas (o contrato, de v2.3.0 a v2.6.0,
   nao declara essa secao, embora o PDF traga "Financiamentos Imobiliarios com Recursos Livres"; ja constava vazio em `docs/operations/ingestao-raw.md`: lacuna
   do contrato, nao do codigo). Conferido so com leitura no RustFS de producao (09/12): `recursos_livres.json` tem 0 linhas (`[]`, 2 bytes) nos 13 meses
-  existentes (2025-10 a 2026-10), inclusive nos gravados em 25/11, antes do backfill; deixa-lo fora do contrato nao perde dado. Nomes de banco ainda saem com acento em todos os meses (remocao de acentos nao implementada). A coerencia aritmetica da extracao,
+  existentes (2025-10 a 2026-10), inclusive nos gravados em 25/11, antes do backfill; deixa-lo fora do contrato nao perde dado. Nomes de banco saiam com acento em todos os meses (corrigido no Lote 22). A coerencia aritmetica da extracao,
   feita a parte, deu 0 falhas em 12 das 13 extracoes; a comparacao com a imagem do PDF esta no item seguinte.
-- **Comparacao com o PDF, celula a celula nos 13 meses (09/12):** 0 divergencias entre o resultado entregue e o PDF.
+- **Comparacao com o PDF, celula a celula nos 13 meses (09/12):** 0 divergencias de valor entre o resultado entregue e o PDF. **Correcao (Lote 22):** a
+  comparacao de nomes ignorava acentos e deixou passar uma grafia errada de OCR: em 2025-11, tabela de aquisicao, `ITAÙ UNIBANCO` (o PDF traz `ITAÚ`).
   - **2026-09 e 2026-10** tem texto embutido no PDF (`pdftotext -layout` devolve as tabelas limpas, sem OCR): 250 e 254 celulas, todas iguais.
   - **Os outros 11 sao imagem.** Segunda leitura independente com o OCR do macOS (Apple Vision, duas passadas: 300 dpi e preto e branco 400 dpi): 2846 de
     2970 celulas confirmadas. As restantes foram resolvidas assim: 20 linhas de bancos (quase todas com celula vazia `-` no mes) conferidas olhando o recorte da
@@ -2039,3 +2040,28 @@ Decisao do usuario: o dado bruto deve ser fiel ao PDF, entao as tres series mens
   sintoma do Lote 20: pendencia do Airflow).
 - Tudo local: contrato v2.6.0 so no MinIO local, ponteiro local da ABECIP `v2.79.0` (cada run aprovado publicou uma versao); nada em
   producao. Airflow com `ATLAS_RELEASE=exp-abecip-series-dois-anos`. Voltar o ponteiro local e decisao do usuario. Harness nao rodado (sem gabarito).
+
+## Lote 22: raw da ABECIP com nome de banco sem acento (`exp-abecip-raw-sem-acentos`, 09/12, local)
+
+Decisao do usuario: o nome do banco no raw da ABECIP deve sair sem acento, como nos meses antigos.
+
+### Declarado antes de rodar
+
+- **Estado inicial (leitura do RustFS de producao em 09/12, backup do dia):** so o campo `instituicao_financeira` tem acento, em dois bancos. 2025-10 a 2026-07
+  (formato antigo): `ITAU UNIBANCO` e `BANPARA`; 2026-08 a 2026-10 (fluxo novo): `ITAÚ UNIBANCO` e `BANPARÁ`. Nos resultados novos locais, os 13 meses saem com
+  acento e, em 2025-11 (aquisicao), `ITAÙ UNIBANCO` (acento grave, erro de OCR; ver P14 em `eval/docling/PENDENCIAS.md`).
+- **Hipotese:** tirar os acentos do nome da instituicao ao montar as linhas do raw (`abecip_rows`, que roda na ingestao a partir do schema aprovado) deixa o mesmo
+  banco com uma grafia so nos 13 meses e igual aos meses antigos do RustFS, sem mudar valor nem outro campo. O schema resolvido segue fiel ao PDF.
+- **Metrica-alvo:** 0 textos fora de ASCII no raw dos 13 meses; `ITAU UNIBANCO` e `BANPARA` como unicas grafias; 0 linhas diferentes das atuais alem do nome do banco.
+  **Guarda:** testes unitarios e lint.
+- **Codigo:** `sem_acentos` em `domain/raw/tabular.py`, aplicada so a `instituicao_financeira`. Sem mudanca de contrato, de prompt ou de layout.
+
+### Resultado
+
+- **Medido nos 13 schemas finais do MinIO local** (mesmo `abecip_rows` que a ingestao usa): 0 linhas com diferenca alem do nome do banco, 0 textos fora de ASCII,
+  grafias `ITAU UNIBANCO` e `BANPARA` em todos os meses (inclui o `ITAÙ` de 2025-11, que vira `ITAU`).
+- **Testes:** 8 novos em `tests/unit/domain/test_abecip_rows_sem_acentos.py`; suite unitaria com 502 passando; ruff limpo. `tests/test_raw_ingestion.py` (fora da CI)
+  tem 2 falhas que ja existem na `main` pura (testes de construtoras que esperam `SourceRejected` e recebem `S3Error` do `minio` instalado); 24 passam, com e sem a mudanca.
+- **Limite:** vale para o que for gravado a partir de agora. O raw ja gravado em producao nao muda sozinho: os 13 meses so ficam consistentes quando forem
+  regravados pela ingestao com este codigo (a reprocessagem em producao deve esperar este lote chegar a VM antes de liberar a `dag_ingere_raw`).
+
