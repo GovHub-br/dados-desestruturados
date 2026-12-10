@@ -4,7 +4,15 @@ from __future__ import annotations
 
 import math
 import re
+import unicodedata
 from typing import Any
+
+
+def sem_acentos(texto: Any) -> Any:
+    """Tira os acentos de um texto (``ITAÚ`` vira ``ITAU``); o que nao for texto passa como esta."""
+    if not isinstance(texto, str):
+        return texto
+    return "".join(c for c in unicodedata.normalize("NFD", texto) if not unicodedata.combining(c))
 
 
 def list_at(payload: dict, *path: str) -> list[dict]:
@@ -68,7 +76,11 @@ def _year_month(item: dict, competence: str) -> dict:
 
 
 def abecip_rows(schema: dict, base: dict) -> dict[str, list[dict]]:
-    """Mantem as seis tabelas existentes e aceita schemas antigos e atuais."""
+    """Mantem as seis tabelas existentes e aceita schemas antigos e atuais.
+
+    O nome da instituicao sai sem acento, como nos meses antigos do raw: o schema continua fiel ao
+    PDF e a normalizacao so acontece aqui, na hora de gravar, para o mesmo banco ter sempre a mesma grafia.
+    """
     competence = base["competencia_referencia"]
     for collection in ("serie_mensal_sbpe", "serie_historica_anual", "por_modalidade_e_instituicao"):
         if not list_at(schema, "financiamentos_imobiliarios", collection):
@@ -104,7 +116,7 @@ def abecip_rows(schema: dict, base: dict) -> dict[str, list[dict]]:
             "periodo_rotulo": _period(item).get("rotulo_publicado"),
             "tipo_periodo": _period(item).get("tipo_periodo"),
             "modalidade": item.get("modalidade"),
-            "instituicao_financeira": item.get("instituicao_financeira"),
+            "instituicao_financeira": sem_acentos(item.get("instituicao_financeira")),
             **{column: numeric_value(item.get(column)) for column in (
                 "volume_mensal_milhoes", "unidades_mensais",
                 "volume_acumulado_ano_milhoes", "unidades_acumuladas_ano",
