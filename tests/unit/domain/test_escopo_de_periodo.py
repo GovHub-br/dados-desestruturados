@@ -155,3 +155,17 @@ def test_a_descricao_da_colecao_chega_ao_recorte_do_contrato_que_a_llm_recebe(ve
     )
     recorte = json.dumps(MappingPlanService.scoped_contract_context(contexto["contrato_semantico_relevante"], unidade), ensure_ascii=False)
     assert "ano de referência do boletim" in recorte
+
+
+@pytest.mark.parametrize(
+    ("versao", "escopo"), [("v2.5.0", "ano_de_referencia"), ("v2.6.0", "ano_de_referencia_e_anterior")]
+)
+def test_o_recorte_por_unidade_mantem_o_escopo_de_periodo(versao, escopo):
+    # A DAG valida cada unidade com o recorte do contrato; sem o escopo nele, o validador nao confere nada.
+    contexto = _contexto(versao)
+    unidade = next(
+        u for u in MappingPlanService().build(contexto["contrato_semantico_relevante"]) if SALDOS in u.mapping_paths
+    )
+    recorte = MappingPlanService.scoped_contract_context(contexto["contrato_semantico_relevante"], unidade)
+    campos = recorte["contrato_semantico"]["requisitos_mapeamento"]["campos_obrigatorios"]
+    assert {c["path"]: c.get("escopo_periodo") for c in campos}[SALDOS] == escopo

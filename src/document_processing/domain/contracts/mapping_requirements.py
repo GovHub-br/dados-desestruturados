@@ -47,6 +47,8 @@ class MappingRequirement:
     orientacao_origem: dict[str, Any] | None = None
     # campo terminal ou de contexto -> tipo_origem que o contrato espera para ele.
     evidencia_esperada: dict[str, str] | None = None
+    # Periodo que as linhas da colecao cobrem; o validador do candidato confere (table_row_ranges).
+    escopo_periodo: str | None = None
 
 
 @dataclass(frozen=True)
@@ -251,6 +253,7 @@ def mapping_requirements_from_context(
                 descricao=descricao,
                 orientacao_origem=orientacao_origem,
                 evidencia_esperada=evidencia_esperada,
+                escopo_periodo=str(raw_requirement.get("escopo_periodo", "")).strip() or None,
             )
         )
 
@@ -308,6 +311,7 @@ def mapping_requirements_payload(
                     if requirement.evidencia_esperada
                     else {}
                 ),
+                **({"escopo_periodo": requirement.escopo_periodo} if requirement.escopo_periodo else {}),
                 **(
                     {
                         "observacoes_obrigatorias": [

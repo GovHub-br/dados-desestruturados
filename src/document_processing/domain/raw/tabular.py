@@ -64,7 +64,7 @@ def _year_month(item: dict, competence: str) -> dict:
     month = item.get("mes") or label
     if not month:
         raise ValueError("Observacao mensal sem rotulo de mes.")
-    return {"ano": year, "mes": month}
+    return {"ano": int(year), "mes": month}
 
 
 def abecip_rows(schema: dict, base: dict) -> dict[str, list[dict]]:

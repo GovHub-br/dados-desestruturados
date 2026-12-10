@@ -420,7 +420,8 @@ def explicit_row_range_problems(
     return problemas
 
 
-ESCOPOS_DE_PERIODO = ("ano_de_referencia", "anos_completos")
+ESCOPOS_DE_PERIODO = ("ano_de_referencia", "anos_completos", "ano_de_referencia_e_anterior")
+_ANO_NO_CABECALHO = re.compile(r"(?<!\d)(?:19|20)\d\d(?!\d)")
 _PERIODO_MENSAL = re.compile(r"^\s*((?:19|20)\d\d)-(0[1-9]|1[0-2])\s*$")
 _ANO = re.compile(r"^(?:19|20)\d\d$")
 
@@ -452,6 +453,92 @@ def _linhas_efetivas(instrucao: Mapping[str, Any], conteudo: Mapping[str, Any]) 
     return sorted(_linhas_das_faixas(dados))
 
 
+def _ano_fixo(entrada: Mapping[str, Any], instrucao: Mapping[str, Any]) -> int | None:
+    """Ano que a fonte grava como valor fixo (``ano``) em todas as linhas que le."""
+    for valores in (instrucao.get("valores_por_segmento"), instrucao.get("valores_fixos"), entrada.get("valores_fixos")):
+        if isinstance(valores, Mapping) and valores.get("ano") is not None:
+            texto = str(valores["ano"]).strip()
+            return int(texto) if texto.isdigit() else None
+    return None
+
+
+def _anos_lidos_da_coluna(
+    instrucao: Mapping[str, Any], artefato: Any, coluna: Any, ano: int
+) -> tuple[str, set[int]]:
+    """Ano lido de uma coluna da tabela: so vale se as celulas lidas forem anos (``ano`` ou ``ano - 1``).
+
+    Uma coluna de valores (saldo, unidades) nao e uma coluna de ano. Sem a tabela, nao ha o que conferir.
+    """
+    conteudo = table_artifact_content(artefato) if artefato is not None else None
+    if conteudo is None:
+        return "", {ano, ano - 1}
+    linhas = _linhas_efetivas(instrucao, conteudo) or []
+    rows = _linhas_do_conteudo(conteudo)
+    celulas = [_texto(rows[i][coluna]) if isinstance(coluna, int) and 0 <= coluna < len(rows[i]) else "" for i in linhas]
+    lidos = {int(c) for c in celulas if _ANO.match(c)}
+    if not lidos or not lidos <= {ano, ano - 1} or any(c and not _ANO.match(c) for c in celulas):
+        return (
+            f"o campo ano le a coluna {coluna}, e ela nao tem anos ({celulas[:3]}...). A tabela mensal nao traz "
+            f"o ano por linha: use linhas_de_tabelas com uma fonte por ano ({ano - 1} e {ano}), cada uma com valores_por_segmento.ano.",
+            set(),
+        )
+    return "", lidos
+
+
+def _problemas_de_dois_anos(
+    caminho: str, entrada: Mapping[str, Any], tabelas: Mapping[str, Any], ano: int, mes: int
+) -> list[str]:
+    """Cada fonte declara o seu ano e a coluna que ela le e mesmo desse ano.
+
+    A prova e o ano no cabecalho da coluna; sem ele, a contagem de meses com valor
+    (o ano de referencia vai no maximo ate o mes de referencia).
+    """
+    problemas: list[str] = []
+    lidos: set[int] = set()
+    for instrucao in _instrucoes_de_linhas(entrada):
+        arquivo = str(instrucao.get("arquivo_origem") or "").strip()
+        coluna_ano = next(
+            (c.get("indice_coluna") for c in instrucao.get("campos") or []
+             if isinstance(c, Mapping) and c.get("caminho_saida") == "ano"),
+            None,
+        )
+        if coluna_ano is not None:
+            erro, anos_da_coluna = _anos_lidos_da_coluna(instrucao, tabelas.get(arquivo), coluna_ano, ano)
+            if erro:
+                problemas.append(f"{caminho} ({arquivo}): {erro}")
+            lidos.update(anos_da_coluna)
+            continue
+        declarado = _ano_fixo(entrada, instrucao)
+        if declarado not in (ano, ano - 1):
+            problemas.append(
+                f"{caminho} ({arquivo}): o contrato pede {ano - 1} e {ano}. Use linhas_de_tabelas com uma fonte por ano, "
+                f"cada uma com valores_por_segmento.ano; esta fonte declara {declarado}."
+            )
+            continue
+        lidos.add(declarado)
+        artefato = tabelas.get(arquivo)
+        conteudo = table_artifact_content(artefato) if artefato is not None else None
+        if conteudo is None:
+            continue
+        cabecalho = conteudo.get("schema") or []
+        for coluna in _colunas_mapeadas(instrucao):
+            com_valor = len(_linhas_das_faixas(data_row_ranges(conteudo, colunas=[coluna]) or ()))
+            if not com_valor:
+                continue  # coluna de rotulo
+            titulo = str(cabecalho[coluna]) if coluna < len(cabecalho) else ""
+            anos = {int(a) for a in _ANO_NO_CABECALHO.findall(titulo)}
+            if anos and declarado not in anos:
+                problemas.append(f"{caminho} ({arquivo}): a fonte declara {declarado}, mas a coluna {coluna} e '{titulo}'.")
+            elif not anos and mes < 12 and (com_valor > mes) != (declarado == ano - 1):
+                problemas.append(
+                    f"{caminho} ({arquivo}): a fonte declara {declarado}, mas a coluna {coluna} tem {com_valor} meses com "
+                    f"valor e o documento vai ate o mes {mes} de {ano}."
+                )
+    if not problemas and lidos != {ano, ano - 1}:
+        problemas.append(f"{caminho}: o contrato pede {ano - 1} e {ano}, e so ha fonte para {sorted(lidos)}.")
+    return problemas
+
+
 def period_scope_problems(
     mapeamento: Mapping[str, Any],
     tabelas: Mapping[str, Any],
@@ -469,6 +556,8 @@ def period_scope_problems(
       continua sendo o ano anterior.
     - ``anos_completos``: cada linha lida e um ano anterior ao ano de referencia; o ano
       em andamento e as linhas de mes ficam de fora, declarando a parte por rotulos.
+    - ``ano_de_referencia_e_anterior``: ha uma fonte para cada um dos dois anos, ou o ano
+      vem de uma coluna da tabela.
     """
     periodo = _PERIODO_MENSAL.match(str(periodo_referencia or ""))
     if not periodo or not escopos:
@@ -478,6 +567,9 @@ def period_scope_problems(
     for caminho, entrada in mapeamento.items():
         escopo = escopos.get(str(caminho).strip())
         if escopo not in ESCOPOS_DE_PERIODO or not isinstance(entrada, Mapping):
+            continue
+        if escopo == "ano_de_referencia_e_anterior":
+            problemas.extend(_problemas_de_dois_anos(str(caminho), entrada, tabelas, ano, mes))
             continue
         for instrucao in _instrucoes_de_linhas(entrada):
             arquivo = str(instrucao.get("arquivo_origem") or "").strip()
