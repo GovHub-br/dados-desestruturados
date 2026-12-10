@@ -2065,3 +2065,26 @@ Decisao do usuario: o nome do banco no raw da ABECIP deve sair sem acento, como 
 - **Limite:** vale para o que for gravado a partir de agora. O raw ja gravado em producao nao muda sozinho: os 13 meses so ficam consistentes quando forem
   regravados pela ingestao com este codigo (a reprocessagem em producao deve esperar este lote chegar a VM antes de liberar a `dag_ingere_raw`).
 
+## Lote 23: `tipo_periodo` da tabela por instituicao fixado no contrato (abecip v2.7.0, 10/12)
+
+Achado da conferencia da reprocessagem em producao (10/12): nos 5 meses reprocessados, 2026-04 e 2026-07 sairam com `tipo_periodo` vazio em todas as linhas de
+banco (29 e 36 linhas); os outros campos iguais aos resultados conferidos localmente. A conferencia do Lote 21 nao olhava esse campo.
+
+### Declarado antes de rodar
+
+- **Causa:** ate a v2.6.0 o `schema_saida` declara `por_modalidade_e_instituicao[].periodo.tipo_periodo` como `"string"`, entao o valor so existe se a LLM
+  escrever `periodo.tipo_periodo` nos `valores_por_segmento` de cada fonte do layout. Contagem nos layouts candidatos da ABECIP: MinIO local 53 com e 23 sem
+  (~30% sem); producao 12 de 14 com (29/11 e 30/11: 4 de 4; 08/12: 5 de 5; 10/12: 3 de 5). Os 9 de 9 iniciais da producao foram sorte (~4% de chance com 30% de falha).
+  Nos resultados locais conferidos no Lote 21, 2025-11, 2025-12, 2026-02, 2026-05 e 2026-08 tambem tem `tipo_periodo` vazio nos bancos.
+- **Hipotese:** declarar o literal `"mensal"` no `schema_saida` (como ja e nas series e em `funding`) faz a resolucao gravar o valor em toda linha de banco
+  (`apply_contract_literals` em `resolve_schema.py`), qualquer que seja o layout. Sem mudanca de codigo, prompt ou validador. O validador nao confere as chaves de
+  `valores_por_segmento`, entao layouts que ainda escrevem o campo continuam aceitos, e o valor do contrato prevalece.
+- **Alternativa descartada:** `observacoes_obrigatorias` com `campos_contexto_obrigatorios`. O validador procura o contexto como chave propria do
+  `mapeamento_canonico` (`<colecao>.periodo.tipo_periodo`), e a ABECIP mapeia a tabela inteira numa chave so (`linhas_de_tabelas`), com o periodo dentro de cada
+  fonte; o requisito recusaria todo layout valido.
+- **Fora deste lote:** `periodo.rotulo_publicado` dos bancos (o "MES/ANO" do cabecalho) e evidencia do documento, nao literal. Tambem depende da LLM: vazio em
+  2026-05 nos resultados locais, preenchido nos 5 meses de producao de 10/12. Exigi-lo precisa de mudanca no validador (requisito de campo dentro das fontes de
+  `linhas_de_tabelas`); ate la, a conferencia antes de publicar no RustFS checa o campo.
+- **Metrica-alvo:** 13 de 13 meses com `tipo_periodo = "mensal"` em 100% das linhas de banco do raw; 0 outras diferencas contra os resultados conferidos no Lote 21
+  (com nome sem acento). **Guardas:** testes unitarios (8 novos em `tests/unit/domain/test_abecip_tipo_periodo_do_contrato.py`) e lint.
+
