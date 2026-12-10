@@ -64,6 +64,15 @@ def test_legacy_profile_is_torch_even_when_onnx_is_installed(monkeypatch, tmp_pa
     assert params["Rec.lang_type"].value == "ch"
 
 
+@pytest.mark.parametrize("profile", ["rapidocr-v5-latin", "rapidocr-v4-torch"])
+def test_upside_down_classifier_stays_off(profile, monkeypatch, tmp_path):
+    # It rotates short upright crops: "Jul" came out as "inc" and "6.099" as "660'9".
+    pytest.importorskip("rapidocr")
+    pytest.importorskip("docling.datamodel.pipeline_options")
+    monkeypatch.setenv("DOCLING_OCR_MODEL_DIR", str(tmp_path))
+    assert build_ocr_options(profile).use_cls is False
+
+
 def test_real_docling_adapter_does_not_replace_latin_model_with_artifacts_v4(monkeypatch, tmp_path):
     rapidocr = pytest.importorskip("rapidocr")
     adapter = pytest.importorskip("docling.models.stages.ocr.rapid_ocr_model")

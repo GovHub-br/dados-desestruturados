@@ -1960,3 +1960,82 @@ Os dois meses que ainda tinham `2026*` na serie anual (layouts da tentativa 3, c
 erros de OCR: 3 numeros (2025-10 POUPEX 0,9 -> 60; 2025-11 POUPEX 66,6 -> 999; 2026-05 Banco do Brasil 989 -> 686), 1 celula vazia (2026-01 POUPEX 3 ->
 nulo) e os rotulos de mes de 2025-10 e 2025-11 (`Jul` -> vazio/`m`, `Out` -> `1no`). Os `schema_saida` gravados de meses antigos so refletem o codigo
 atual quando a DAG 2 resolver de novo.
+
+## Lote 21: serie mensal com os dois anos do boletim (`exp-abecip-series-dois-anos`, 09/12, local)
+
+Decisao do usuario: o dado bruto deve ser fiel ao PDF, entao as tres series mensais (financiamentos, saldos e captacao da poupanca) passam a trazer os
+12 meses do ano anterior alem dos meses do ano de referencia. Pedido: testar em pelo menos uns 3 PDFs da ABECIP (rodei 5), com a DAG 3 de criacao de layout, antes de commitar.
+
+### Declarado antes de rodar
+
+- **Hipotese:** declarar no contrato `escopo_periodo: ano_de_referencia_e_anterior` (abecip **v2.6.0**; cada item da serie leva `ano`) e conferir no validador
+  (uma fonte por ano, cada uma com `valores_por_segmento.ano`, e a coluna lida tem de ser desse ano) mantem o layout correto: as tres series com 12 + mes de
+  referencia linhas, `ano` certo em cada linha, valores iguais a tabela do PDF, e bancos e serie anual sem mudanca.
+- **Codigo:** base `5a6b286` + arvore de trabalho sem commit (`table_row_ranges.py`, `tabular.py` com o ano inteiro, e, a partir da rodada 3,
+  `mapping_requirements.py`). Prompts sem mudanca.
+- **PDFs (5 declarados; depois ampliado para os 12 meses, ver "Rodadas 4 e 5"):** 2026-05 (o de 1193 KB), 2025-12, 2026-07 (cabecalho sem a linha do ano), 2026-03 (grupos de colunas deslocados), 2026-09 (valores em milhares).
+  Extracoes do runner com o OCR sem o classificador de 180 graus (PR #26), colocadas no MinIO local com manifesto montado a mao.
+- **Metrica-alvo:** 5 de 5 PDFs com as tres series completas e iguais a tabela, bancos (linha a linha) e serie anual iguais a tabela. Guardas: DAG 3 `success`
+  e `abecip_rows` aceitando o schema resolvido. **Limite:** uma execucao por PDF por rodada; a LLM varia de uma rodada para outra.
+- **Conferencia:** script que le o `schema_saida_resolvido` de cada run, gera as linhas com `abecip_rows` e compara com a tabela da extracao (feito no
+  scratchpad da sessao, nao versionado).
+
+### Resultado (09/12; `run_id` `exp-abecip-series-dois-anos`, `-r2` e `-r3`)
+
+| PDF | rodada 1 | rodada 2 | rodada 3 |
+| --- | --- | --- | --- |
+| 2025-12 | certo | certo | certo |
+| 2026-03 | certo | certo | certo |
+| 2026-05 | **errado** (saldos e captacao: 12 linhas, saldo no campo `ano`) | certo | certo (1 recusa de escopo, reparo certo) |
+| 2026-07 | **errado** (financiamentos: 7 linhas, unidades no campo `ano`) | certo | certo |
+| 2026-09 | certo | **errado** (financiamentos: 9 linhas, unidades no campo `ano`) | certo |
+
+- **Rodada 1, 3 de 5:** nos dois erros a LLM mapeou `ano` como coluna da tabela (`indice_coluna` de uma coluna de valores) numa fonte unica. O validador tinha
+  uma saida (`if caminho_saida == "ano": return []`) que aprovava isso sem olhar a coluna. Corrigida: o `ano` lido de coluna so vale se as celulas forem anos
+  (2025 ou 2026) e aparecerem os dois.
+- **Rodada 2, 4 de 5:** a correcao nao mudou nada, e o 2026-09 errou do mesmo jeito. Causa de fundo: `MappingRequirement` nao carregava `escopo_periodo`, entao o
+  recorte do contrato por unidade (que a DAG 3 usa para validar cada fragmento) chegava sem o escopo e `_validate_period_scope` saia calado. Valia para todos os
+  escopos (`ano_de_referencia` e `anos_completos` inclusive); os testes antigos so cobriam o candidato inteiro, que usa o contrato completo. A melhora da
+  rodada 1 para a 2 foi variancia da LLM. O Lote 20 registrou "nenhuma recusa do validador de escopo nos runs", o que e compativel com isso; nao verifiquei se o
+  caminho por unidade ja existia naquela data.
+- **Correcao:** `escopo_periodo` no modelo, no parser e no payload dos requisitos; teste de regressao do recorte por unidade (falha sem a correcao). Suite
+  unitaria: 461 passam, 4 pulados (sem pandas e rapidocr); ruff limpo.
+- **Rodada 3, 5 de 5:** series com 12 + mes de referencia linhas (17, 24, 19, 15 e 21), `ano` certo, valores iguais a tabela; bancos (30, 30, 36, 26 e 36 linhas) e
+  serie anual iguais a tabela. A recusa de escopo foi exercida de verdade em 2026-05: a primeira tentativa da LLM para financiamentos leu `ano` da coluna 7
+  (35.701, 35.139...) e foi recusada; o reparo saiu certo.
+- **Rodadas 4 e 5, os 7 meses restantes (pedido do usuario: ampliar antes de commitar), 7 de 7:** 2025-10, 2025-11, 2026-01, 2026-02, 2026-04, 2026-06 (rodada 4, mesmo
+  codigo da rodada 3) e 2026-08. Series com 22, 23, 13, 14, 16, 18 e 20 linhas (12 + mes de referencia), bancos 30, 30, 26, 26, 29, 30 e 36 linhas, serie anual
+  igual a tabela, sem divergencia. O 2026-08 falhou na rodada 4 por `HTTP 402 Insufficient Balance` da API da LLM (sem relacao com o validador), foi refeito
+  na rodada 5 (`-r5`) depois da reposicao de saldo e passou. Os de 2025 (ano anterior = 2024) tambem passaram.
+- **Total: 12 de 12 meses da ABECIP (2025-10 a 2026-09) certos com o validador ativo**, cada um em uma rodada final; a rodada 1 (sem o validador efetivo) deu 3 de 5 e a 2
+  deu 4 de 5. Nao foi medido se a LLM gasta mais tentativas com o escopo novo (houve reentrada em varios runs, nem todas por escopo). Maio: so o PDF de
+  1193 KB foi testado; o de 1653 KB (outro PDF no data lake) nao.
+- **2026-10 incluido (rodada 6, pedido do usuario):** o RustFS de producao ja tinha o mes no formato novo (leitura em 09/12: sem linha TOTAL, modalidade `total`,
+  rotulos sem erro de OCR), mas com as series so de 2026 (10 linhas), como 2026-08 e 2026-09. PDF copiado da producao so com leitura (750578 bytes, hash
+  conferido), extraido no runner (206 s, 8 tabelas, aritmetica 237 conferencias e 0 falhas), DAG 3 local `success`: series com 22 linhas (12 de 2025 + 10 de 2026),
+  bancos 36/36 e anual 11, iguais a tabela. **Comparado com os 6 arquivos atuais do RustFS:** as 10 linhas de 2026 de cada serie sao identicas e entram so
+  12 linhas novas de 2025 por serie; bancos (36), anual (11) e `recursos_livres` (vazio) identicos, mesmas colunas. **13 de 13 meses** no RustFS (2025-10 a 2026-10).
+- **Limites da conferencia:** a leitura confirma que a saida reproduz a tabela da extracao; erro de OCR que ja esteja na extracao nao e visto por ela. Conferido
+  depois nos 12 resultados finais: 0 linhas TOTAL na saida por instituicao (como decidido) e `recursos_livres` com 0 linhas (o contrato, de v2.3.0 a v2.6.0,
+  nao declara essa secao, embora o PDF traga "Financiamentos Imobiliarios com Recursos Livres"; ja constava vazio em `docs/operations/ingestao-raw.md`: lacuna
+  do contrato, nao do codigo). Conferido so com leitura no RustFS de producao (09/12): `recursos_livres.json` tem 0 linhas (`[]`, 2 bytes) nos 13 meses
+  existentes (2025-10 a 2026-10), inclusive nos gravados em 25/11, antes do backfill; deixa-lo fora do contrato nao perde dado. Nomes de banco ainda saem com acento em todos os meses (remocao de acentos nao implementada). A coerencia aritmetica da extracao,
+  feita a parte, deu 0 falhas em 12 das 13 extracoes; a comparacao com a imagem do PDF esta no item seguinte.
+- **Comparacao com o PDF, celula a celula nos 13 meses (09/12):** 0 divergencias entre o resultado entregue e o PDF.
+  - **2026-09 e 2026-10** tem texto embutido no PDF (`pdftotext -layout` devolve as tabelas limpas, sem OCR): 250 e 254 celulas, todas iguais.
+  - **Os outros 11 sao imagem.** Segunda leitura independente com o OCR do macOS (Apple Vision, duas passadas: 300 dpi e preto e branco 400 dpi): 2846 de
+    2970 celulas confirmadas. As restantes foram resolvidas assim: 20 linhas de bancos (quase todas com celula vazia `-` no mes) conferidas olhando o recorte da
+    tabela no PDF, todas iguais (celula `-` do PDF = nulo na saida; ex.: SAFRA em construcao so tem o acumulado do ano, 43,0 e 160); 47 celulas de serie
+    mensal e serie anual conferidas pelos outros boletins (o historico se repete) e, onde existia, pelo texto embutido de 2026-09/10.
+  - **A ABECIP revisa numeros passados entre boletins**, e isso nao e erro de leitura: 43 celulas mudam de 2025-11 para 2025-12, 2 de 2025-12 para 2026-01
+    e 12 de 2026-06 para 2026-07. O ultimo mes de cada boletim e preliminar e sai revisado no seguinte. Quem consome (dbt) deve ficar, por (ano, mes), com o
+    `competencia_referencia` mais recente.
+  - **Limites:** o Vision erra por conta propria em ~2% das celulas, entao so conta como confirmacao quando bate com a saida; a leitura dos recortes foi feita
+    por mim, sem segunda pessoa; o PDF de maio de 1653 KB nao foi testado. Scripts de comparacao no scratchpad da sessao, nao versionados.
+
+### Ambiente e estado
+
+- O Mac suspendeu na rodada 2 (13:26 a 14:07) e o triggerer do Airflow ficou parado com a DAG 2 ja concluida; reiniciado o conteiner, os runs terminaram (mesmo
+  sintoma do Lote 20: pendencia do Airflow).
+- Tudo local: contrato v2.6.0 so no MinIO local, ponteiro local da ABECIP `v2.79.0` (cada run aprovado publicou uma versao); nada em
+  producao. Airflow com `ATLAS_RELEASE=exp-abecip-series-dois-anos`. Voltar o ponteiro local e decisao do usuario. Harness nao rodado (sem gabarito).
