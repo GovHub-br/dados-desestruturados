@@ -191,12 +191,106 @@ def _safe_model_max_length(raw_value: Any, default: int = 4096) -> int:
     return str(path)
 
 
+# Correcao A (cell matching do TableFormer): um titulo que ocupa varias colunas e ja
+# casou com o texto do PDF continua no lugar, mesmo com cell_class <= 1. Sem isso ele e
+# realinhado pela mediana da primeira coluna e o texto cai na caixa do grupo vizinho
+# (ABECIP 2026-03, p. 7: "Variacao do Saldo" de 2026 sobre as colunas de Captacao).
+MATCHING_GOOD_CELLS_ORIGINAL = """                if bad_match:
+                    bad_table_cells.append(cell)
+
+        return good_table_cells, bad_table_cells
+"""
+MATCHING_GOOD_CELLS_PATCHED = """                if bad_match:
+                    bad_table_cells.append(cell)
+
+        # ocr-cidades: titulo de varias colunas ja casado com texto nao e realinhado.
+        matched_cell_ids = {
+            match["table_cell_id"]
+            for match_list in matches.values()
+            for match in match_list
+        }
+        kept_cells = [
+            cell
+            for cell in bad_table_cells
+            if (cell.get("colspan_val") or 1) > 1 and cell["cell_id"] in matched_cell_ids
+        ]
+        if kept_cells:
+            good_table_cells = good_table_cells + kept_cells
+            bad_table_cells = [cell for cell in bad_table_cells if cell not in kept_cells]
+
+        return good_table_cells, bad_table_cells
+"""
+
+
+def patch_matching_post_processor_source(content: str) -> str:
+    return _replace_once(
+        content,
+        MATCHING_GOOD_CELLS_ORIGINAL,
+        MATCHING_GOOD_CELLS_PATCHED,
+        file_label="docling_ibm_models matching_post_processor",
+    )
+
+
+def _patch_tableformer_matching() -> str:
+    module_name = "docling_ibm_models.tableformer.data_management.matching_post_processor"
+    path = _find_module_file(module_name)
+    _write_text(path, patch_matching_post_processor_source(_read_text(path)))
+    return str(path)
+
+
+# Correcao B (recorte da tabela para o TableFormer): quando a caixa do layout comeca 8 pt
+# ou mais acima do primeiro texto da tabela, o recorte desce ate 2 pt acima desse texto.
+# Com a faixa vazia no topo, o TableFormer cria uma linha vazia no lugar da linha dos anos
+# (ABECIP 2026-07, p. 7: "2025" e "2026" somem do cabecalho). Com limite de 4 pt, uma
+# nota de rodape da Pacaembu 2T26 mudava de linha; com 8 pt, so as tabelas com o defeito
+# mudam. A caixa do layout (e a posicao da tabela no documento) nao e alterada.
+TABLE_CROP_HELPER_ANCHOR = "_log = logging.getLogger(__name__)\n"
+TABLE_CROP_HELPER = """_log = logging.getLogger(__name__)
+
+_TABLE_TOP_GAP_LIMIT = 8.0
+_TABLE_TOP_PADDING = 2.0
+
+
+def _table_crop_top(cluster, page_height):
+    \"\"\"ocr-cidades: topo do recorte enviado ao TableFormer, sem a faixa vazia do layout.\"\"\"
+    top = cluster.bbox.t
+    if not cluster.cells:
+        return top
+    first_text = min(
+        cell.rect.to_bounding_box().to_top_left_origin(page_height).t
+        for cell in cluster.cells
+    )
+    if first_text - top >= _TABLE_TOP_GAP_LIMIT:
+        return first_text - _TABLE_TOP_PADDING
+    return top
+"""
+TABLE_CROP_TOP_ORIGINAL = "                            round(cluster.bbox.t) * self.scale,\n"
+TABLE_CROP_TOP_PATCHED = (
+    "                            round(_table_crop_top(cluster, page.size.height)) * self.scale,\n"
+)
+
+
+def patch_table_structure_model_source(content: str) -> str:
+    label = "docling table_structure_model"
+    content = _replace_once(content, TABLE_CROP_HELPER_ANCHOR, TABLE_CROP_HELPER, file_label=label)
+    return _replace_once(content, TABLE_CROP_TOP_ORIGINAL, TABLE_CROP_TOP_PATCHED, file_label=label)
+
+
+def _patch_tableformer_crop() -> str:
+    module_name = "docling.models.stages.table_structure.table_structure_model"
+    path = _find_module_file(module_name)
+    _write_text(path, patch_table_structure_model_source(_read_text(path)))
+    return str(path)
+
+
 def main() -> None:
     patched_files = [
         _patch_transformers_masking_utils(),
         _patch_transformers_rt_detr_v2(),
         _patch_docling_chart_extraction(),
         _patch_docling_table_structure(),
+        _patch_tableformer_matching(),
+        _patch_tableformer_crop(),
     ]
     print("Applied VLM compatibility patches:")
     for patched in patched_files:
