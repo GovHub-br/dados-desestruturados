@@ -75,11 +75,30 @@ def _year_month(item: dict, competence: str) -> dict:
     return {"ano": int(year), "mes": month}
 
 
+MESES_ABECIP = ("JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ")
+
+
+def _rotulo_do_boletim(item: dict, competence: str) -> str:
+    """Rotulo da tabela por instituicao, que e sempre o mes do boletim (``2026-05`` -> ``MAI/2026``).
+
+    A tabela de bancos e imagem no PDF e o OCR erra letras do cabecalho (``MAl/2026``, ``Nov/2025``).
+    O rotulo lido so e conferido pelo ano: se for de outro ano, a tabela nao e a do boletim e a
+    ingestao para, em vez de gravar o mes errado.
+    """
+    year, month = competence.split("-")
+    lido = str(_period(item).get("rotulo_publicado") or "")
+    ano_lido = re.search(r"(?:19|20)\d{2}", lido)
+    if ano_lido and ano_lido.group(0) != year:
+        raise ValueError(f"Rotulo da tabela por instituicao ({lido!r}) nao e do ano do boletim {competence}.")
+    return f"{MESES_ABECIP[int(month) - 1]}/{year}"
+
+
 def abecip_rows(schema: dict, base: dict) -> dict[str, list[dict]]:
     """Mantem as seis tabelas existentes e aceita schemas antigos e atuais.
 
     O nome da instituicao sai sem acento, como nos meses antigos do raw: o schema continua fiel ao
     PDF e a normalizacao so acontece aqui, na hora de gravar, para o mesmo banco ter sempre a mesma grafia.
+    Pelo mesmo motivo, o rotulo da tabela por instituicao e montado a partir do mes do boletim.
     """
     competence = base["competencia_referencia"]
     for collection in ("serie_mensal_sbpe", "serie_historica_anual", "por_modalidade_e_instituicao"):
@@ -113,7 +132,7 @@ def abecip_rows(schema: dict, base: dict) -> dict[str, list[dict]]:
     tables["financiamentos_por_instituicao"] = [
         {
             **base,
-            "periodo_rotulo": _period(item).get("rotulo_publicado"),
+            "periodo_rotulo": _rotulo_do_boletim(item, competence),
             "tipo_periodo": _period(item).get("tipo_periodo"),
             "modalidade": item.get("modalidade"),
             "instituicao_financeira": sem_acentos(item.get("instituicao_financeira")),

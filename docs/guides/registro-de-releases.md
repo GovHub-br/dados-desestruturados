@@ -2088,3 +2088,22 @@ banco (29 e 36 linhas); os outros campos iguais aos resultados conferidos localm
 - **Metrica-alvo:** 13 de 13 meses com `tipo_periodo = "mensal"` em 100% das linhas de banco do raw; 0 outras diferencas contra os resultados conferidos no Lote 21
   (com nome sem acento). **Guardas:** testes unitarios (8 novos em `tests/unit/domain/test_abecip_tipo_periodo_do_contrato.py`) e lint.
 
+
+### Resultado (10/12, publicado no RustFS em 11/12 01:57-02:04 UTC)
+
+- **Metrica-alvo atingida:** 13 de 13 meses com `tipo_periodo = "mensal"` em 100% das linhas de banco; 0 diferencas contra os resultados conferidos no
+  Lote 21 (nome sem acento), em todas as 6 tabelas.
+- **Variancia da LLM em 2026-03:** as 3 execucoes da tarde (v2.7.0) leram a captacao de 2026 na coluna errada; o cabecalho da `table003` vinha trocado pelo
+  Docling ([P13](../../eval/docling/PENDENCIAS.md)). Publicado o schema da madrugada (v2.6.0), conferido igual ao PDF e com `mensal` nos bancos.
+  O Docling foi corrigido no mesmo PR (#28): [resultado](../../eval/docling/resultados/2026-12-cabecalho-tabelas-abecip/RESULTADO.md).
+- **Rotulo dos bancos:** o OCR leu `MAl/2026` (maio) e `Nov/2025` (novembro). O raw passa a montar o rotulo pelo mes do boletim (PR #30,
+  `tests/unit/domain/test_abecip_rotulo_do_boletim.py`); o schema no MinIO segue com o que foi lido.
+- **Publicacao:** a fila antiga da `dag_ingere_raw` (25 execucoes automaticas de 08/12 e 10/12, `simular: false`, incluindo as versoes erradas de 2026-03)
+  foi apagada; uma execucao `manual__publica_abecip_13_meses_20261210` com `schema_object_keys` explicitos (os 13 schemas conferidos). Antes, a mesma lista
+  passou pelo caso de uso real com `simular: true`. Gravados 65 objetos; `recursos_livres.json` (vazio) ja era igual. Os 78 arquivos lidos de volta sao
+  identicos a simulacao conferida. Os 6 objetos fora das pastas de mes (`*.xlsx`, `fallback_json/`, `load_id=*`) nao foram tocados. A DAG voltou a ficar
+  pausada. Backup anterior: `backups-prod/rustfs-abecip-2026-12-09/` (fora do repo).
+- **O que mudou em relacao ao raw anterior:** bancos sem as linhas TOTAL (-3 por mes, 2025-10 a 2026-07); `periodo_rotulo` dos bancos de `2026-05` para
+  `MAI/2026` (2025-10 a 2026-07; 2026-08 a 2026-10 ja estavam assim); series mensais com o ano anterior em 2026-08 a 2026-10 (8-10 -> 20-22 linhas); serie
+  anual de 2025-10 a 2025-12 sem a linha `2025` parcial (16 -> 15), que o raw antigo gravava com o valor de janeiro (38.529 em 2025-10). Valores iguais ao PDF.
+- **Pendente fora do repo:** o dbt precisa ler a data por `competencia_referencia` e deduplicar pela competencia mais recente antes de consumir este raw.
